@@ -1,0 +1,523 @@
+{"Time":"2026-04-03T19:35:51.724835-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:35:52.176296-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[8942]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build1611104854/b001/tests.test\n"}
+{"Time":"2026-04-03T19:35:52.176443-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[8942]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:35:52.180837-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:35:52.180901-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.456s\n"}
+{"Time":"2026-04-03T19:35:52.18093-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.456}
+{"Time":"2026-04-03T19:35:52.461467-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:35:52.753927-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[8984]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build610676963/b001/tests.test\n"}
+{"Time":"2026-04-03T19:35:52.754039-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[8984]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:35:52.755766-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:35:52.755793-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.294s\n"}
+{"Time":"2026-04-03T19:35:52.755806-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.294}
+{"Time":"2026-04-03T19:35:53.029817-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:35:53.327892-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9019]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build2884881200/b001/tests.test\n"}
+{"Time":"2026-04-03T19:35:53.328068-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9019]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:35:53.331502-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:35:53.331566-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.302s\n"}
+{"Time":"2026-04-03T19:35:53.331604-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.302}
+{"Time":"2026-04-03T19:35:53.617156-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:35:53.911924-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9059]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build3865910392/b001/tests.test\n"}
+{"Time":"2026-04-03T19:35:53.912164-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9059]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:35:53.91614-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:35:53.916187-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.299s\n"}
+{"Time":"2026-04-03T19:35:53.916218-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.299}
+{"Time":"2026-04-03T19:35:54.197047-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:35:54.486472-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9099]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build3621946651/b001/tests.test\n"}
+{"Time":"2026-04-03T19:35:54.486646-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9099]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:35:54.490181-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:35:54.490251-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.293s\n"}
+{"Time":"2026-04-03T19:35:54.490284-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.293}
+{"Time":"2026-04-03T19:35:54.763644-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:35:55.05113-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9127]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build1628348400/b001/tests.test\n"}
+{"Time":"2026-04-03T19:35:55.051402-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9127]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:35:55.056853-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:35:55.056938-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.293s\n"}
+{"Time":"2026-04-03T19:35:55.056986-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.293}
+{"Time":"2026-04-03T19:35:55.335535-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:35:55.627556-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9172]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build352127808/b001/tests.test\n"}
+{"Time":"2026-04-03T19:35:55.627802-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9172]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:35:55.631477-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:35:55.631534-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.296s\n"}
+{"Time":"2026-04-03T19:35:55.631563-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.296}
+{"Time":"2026-04-03T19:35:55.907183-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:35:56.199018-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9214]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build3209650648/b001/tests.test\n"}
+{"Time":"2026-04-03T19:35:56.19923-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9214]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:35:56.202746-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:35:56.202798-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.295s\n"}
+{"Time":"2026-04-03T19:35:56.202828-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.296}
+{"Time":"2026-04-03T19:35:56.49535-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:35:56.779043-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9242]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build1259847841/b001/tests.test\n"}
+{"Time":"2026-04-03T19:35:56.779255-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9242]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:35:56.78325-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:35:56.783302-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.288s\n"}
+{"Time":"2026-04-03T19:35:56.783336-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.288}
+{"Time":"2026-04-03T19:35:57.064782-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:35:57.355692-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9284]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build888306315/b001/tests.test\n"}
+{"Time":"2026-04-03T19:35:57.355797-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9284]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:35:57.358605-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:35:57.358662-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.294s\n"}
+{"Time":"2026-04-03T19:35:57.358701-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.294}
+{"Time":"2026-04-03T19:35:57.628977-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:35:57.924686-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9323]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build261445995/b001/tests.test\n"}
+{"Time":"2026-04-03T19:35:57.924919-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9323]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:35:57.928839-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:35:57.928899-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.300s\n"}
+{"Time":"2026-04-03T19:35:57.928938-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.3}
+{"Time":"2026-04-03T19:35:58.210977-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:35:58.498307-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9363]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build2105079667/b001/tests.test\n"}
+{"Time":"2026-04-03T19:35:58.49857-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9363]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:35:58.502479-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:35:58.502527-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.291s\n"}
+{"Time":"2026-04-03T19:35:58.502552-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.292}
+{"Time":"2026-04-03T19:35:58.779558-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:35:59.069437-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9390]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build2890439583/b001/tests.test\n"}
+{"Time":"2026-04-03T19:35:59.069557-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9390]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:35:59.073214-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:35:59.073286-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.293s\n"}
+{"Time":"2026-04-03T19:35:59.073316-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.294}
+{"Time":"2026-04-03T19:35:59.348446-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:35:59.637608-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9430]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build1527647399/b001/tests.test\n"}
+{"Time":"2026-04-03T19:35:59.637809-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9430]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:35:59.642014-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:35:59.642068-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.293s\n"}
+{"Time":"2026-04-03T19:35:59.642089-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.294}
+{"Time":"2026-04-03T19:35:59.914353-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:00.201327-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9469]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build3243259229/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:00.201507-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9469]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:00.205364-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:00.205449-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.291s\n"}
+{"Time":"2026-04-03T19:36:00.205478-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.291}
+{"Time":"2026-04-03T19:36:00.480642-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:00.767223-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9496]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build1592474947/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:00.767433-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9496]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:00.771205-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:00.771275-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.290s\n"}
+{"Time":"2026-04-03T19:36:00.771308-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.291}
+{"Time":"2026-04-03T19:36:01.051413-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:01.339001-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9535]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build3664415548/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:01.339217-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9535]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:01.344025-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:01.344087-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.292s\n"}
+{"Time":"2026-04-03T19:36:01.34412-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.293}
+{"Time":"2026-04-03T19:36:01.622584-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:01.912765-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9577]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build1254108238/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:01.912937-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9577]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:01.916821-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:01.916885-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.294s\n"}
+{"Time":"2026-04-03T19:36:01.916914-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.294}
+{"Time":"2026-04-03T19:36:02.193543-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:02.482618-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9604]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build1577997729/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:02.482846-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9604]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:02.486753-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:02.486811-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.293s\n"}
+{"Time":"2026-04-03T19:36:02.486841-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.293}
+{"Time":"2026-04-03T19:36:02.7649-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:03.058673-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9643]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build2891475470/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:03.058879-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9643]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:03.062732-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:03.062815-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.298s\n"}
+{"Time":"2026-04-03T19:36:03.06284-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.298}
+{"Time":"2026-04-03T19:36:03.342861-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:03.639481-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9685]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build316657797/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:03.639745-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9685]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:03.64456-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:03.644623-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.302s\n"}
+{"Time":"2026-04-03T19:36:03.644653-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.302}
+{"Time":"2026-04-03T19:36:03.920992-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:04.209173-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9727]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build3991263730/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:04.209413-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9727]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:04.213193-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:04.21325-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.292s\n"}
+{"Time":"2026-04-03T19:36:04.213281-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.292}
+{"Time":"2026-04-03T19:36:04.487736-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:04.777062-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9752]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build3337436749/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:04.777255-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9752]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:04.781312-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:04.781377-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.293s\n"}
+{"Time":"2026-04-03T19:36:04.781411-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.294}
+{"Time":"2026-04-03T19:36:05.055346-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:05.341591-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9792]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build1654878204/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:05.341757-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9792]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:05.345268-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:05.345343-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.290s\n"}
+{"Time":"2026-04-03T19:36:05.345374-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.29}
+{"Time":"2026-04-03T19:36:05.629196-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:05.924114-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9830]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build446471299/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:05.924261-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9830]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:05.927852-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:05.92791-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.298s\n"}
+{"Time":"2026-04-03T19:36:05.927936-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.299}
+{"Time":"2026-04-03T19:36:06.210503-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:06.503972-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9858]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build3643860232/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:06.504285-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9858]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:06.508022-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:06.508085-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.297s\n"}
+{"Time":"2026-04-03T19:36:06.50812-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.298}
+{"Time":"2026-04-03T19:36:06.798183-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:07.087738-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9901]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build1444874286/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:07.087884-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9901]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:07.091534-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:07.091601-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.293s\n"}
+{"Time":"2026-04-03T19:36:07.091629-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.293}
+{"Time":"2026-04-03T19:36:07.374826-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:07.659764-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9940]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build2214631676/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:07.659979-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9940]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:07.663792-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:07.663866-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.289s\n"}
+{"Time":"2026-04-03T19:36:07.663898-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.289}
+{"Time":"2026-04-03T19:36:07.949971-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:08.249493-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9979]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build2975579007/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:08.249649-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[9979]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:08.252632-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:08.252694-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.302s\n"}
+{"Time":"2026-04-03T19:36:08.252717-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.303}
+{"Time":"2026-04-03T19:36:08.528949-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:08.820445-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10006]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build4206441153/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:08.821015-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10006]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:08.824963-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:08.825027-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.296s\n"}
+{"Time":"2026-04-03T19:36:08.82506-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.296}
+{"Time":"2026-04-03T19:36:09.103364-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:09.394772-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10046]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build3196583242/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:09.395035-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10046]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:09.398762-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:09.398835-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.295s\n"}
+{"Time":"2026-04-03T19:36:09.398873-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.296}
+{"Time":"2026-04-03T19:36:09.675998-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:09.96929-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10087]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build2613982343/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:09.969419-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10087]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:09.972941-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:09.972996-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.297s\n"}
+{"Time":"2026-04-03T19:36:09.973027-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.297}
+{"Time":"2026-04-03T19:36:10.326094-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:10.62362-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10117]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build686078314/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:10.623798-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10117]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:10.627722-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:10.627795-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.301s\n"}
+{"Time":"2026-04-03T19:36:10.627825-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.302}
+{"Time":"2026-04-03T19:36:10.906511-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:11.195013-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10157]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build3450718058/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:11.19524-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10157]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:11.198445-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:11.198509-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.292s\n"}
+{"Time":"2026-04-03T19:36:11.198538-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.292}
+{"Time":"2026-04-03T19:36:11.471387-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:11.76421-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10198]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build624817613/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:11.764434-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10198]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:11.767919-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:11.767978-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.296s\n"}
+{"Time":"2026-04-03T19:36:11.768007-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.297}
+{"Time":"2026-04-03T19:36:12.041807-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:12.330592-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10238]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build465713782/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:12.330811-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10238]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:12.334568-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:12.334624-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.293s\n"}
+{"Time":"2026-04-03T19:36:12.334657-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.293}
+{"Time":"2026-04-03T19:36:12.606151-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:12.899489-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10266]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build2283098196/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:12.899677-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10266]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:12.90329-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:12.903353-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.297s\n"}
+{"Time":"2026-04-03T19:36:12.903387-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.297}
+{"Time":"2026-04-03T19:36:13.172402-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:13.459744-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10305]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build577714829/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:13.459978-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10305]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:13.463874-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:13.463931-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.291s\n"}
+{"Time":"2026-04-03T19:36:13.46397-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.292}
+{"Time":"2026-04-03T19:36:13.766104-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:14.042638-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10345]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build511813249/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:14.042779-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10345]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:14.046564-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:14.046633-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.280s\n"}
+{"Time":"2026-04-03T19:36:14.046667-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.281}
+{"Time":"2026-04-03T19:36:14.426524-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:14.716902-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10382]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build2341963664/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:14.717243-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10382]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:14.720225-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:14.72027-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.294s\n"}
+{"Time":"2026-04-03T19:36:14.720299-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.294}
+{"Time":"2026-04-03T19:36:14.999004-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:15.283387-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10410]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build511989562/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:15.283556-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10410]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:15.287609-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:15.287675-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.288s\n"}
+{"Time":"2026-04-03T19:36:15.287705-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.289}
+{"Time":"2026-04-03T19:36:15.562398-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:15.854063-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10449]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build3686342462/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:15.854213-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10449]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:15.858038-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:15.858101-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.295s\n"}
+{"Time":"2026-04-03T19:36:15.858132-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.296}
+{"Time":"2026-04-03T19:36:16.174667-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:16.468961-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10489]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build901533843/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:16.469158-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10489]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:16.474279-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:16.474368-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.299s\n"}
+{"Time":"2026-04-03T19:36:16.474401-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.3}
+{"Time":"2026-04-03T19:36:16.743047-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:17.078717-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10513]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build1243907447/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:17.078862-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10513]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:17.082564-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:17.082627-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.339s\n"}
+{"Time":"2026-04-03T19:36:17.082654-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.34}
+{"Time":"2026-04-03T19:36:17.40941-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:17.697466-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10553]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build2207067540/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:17.697656-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10553]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:17.701318-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:17.701397-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.292s\n"}
+{"Time":"2026-04-03T19:36:17.701429-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.292}
+{"Time":"2026-04-03T19:36:18.0041-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:18.292173-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10593]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build528553560/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:18.292389-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10593]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:18.296271-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:18.296333-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.292s\n"}
+{"Time":"2026-04-03T19:36:18.296362-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.292}
+{"Time":"2026-04-03T19:36:18.591015-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:18.88366-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10635]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build3442058974/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:18.88398-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10635]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:18.88955-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:18.889736-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.298s\n"}
+{"Time":"2026-04-03T19:36:18.889775-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.299}
+{"Time":"2026-04-03T19:36:19.191335-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:19.4846-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10662]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build794542672/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:19.484796-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10662]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:19.488596-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:19.488649-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.297s\n"}
+{"Time":"2026-04-03T19:36:19.488674-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.297}
+{"Time":"2026-04-03T19:36:19.764819-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:20.047645-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10702]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build1753133381/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:20.04781-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10702]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:20.05139-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:20.05149-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.286s\n"}
+{"Time":"2026-04-03T19:36:20.051527-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.287}
+{"Time":"2026-04-03T19:36:20.330549-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:20.611128-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10742]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build1440286333/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:20.612338-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10742]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:20.623127-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:20.623178-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.292s\n"}
+{"Time":"2026-04-03T19:36:20.623201-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.293}
+{"Time":"2026-04-03T19:36:20.964311-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:21.249462-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10781]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build3686693276/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:21.249725-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10781]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:21.253872-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:21.253929-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.289s\n"}
+{"Time":"2026-04-03T19:36:21.253957-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.29}
+{"Time":"2026-04-03T19:36:21.523692-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:21.808164-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10809]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build3885890806/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:21.808434-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10809]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:21.812236-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:21.812307-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.288s\n"}
+{"Time":"2026-04-03T19:36:21.812341-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.289}
+{"Time":"2026-04-03T19:36:22.085992-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:22.375244-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10849]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build893264417/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:22.375471-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10849]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:22.379673-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:22.379733-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.293s\n"}
+{"Time":"2026-04-03T19:36:22.379774-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.294}
+{"Time":"2026-04-03T19:36:22.689527-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:22.971416-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10889]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build626604182/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:22.971634-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10889]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:22.975228-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:22.975299-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.285s\n"}
+{"Time":"2026-04-03T19:36:22.97536-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.286}
+{"Time":"2026-04-03T19:36:23.248661-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:23.530924-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10916]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build136885361/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:23.53105-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10916]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:23.534959-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:23.535024-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.286s\n"}
+{"Time":"2026-04-03T19:36:23.535062-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.286}
+{"Time":"2026-04-03T19:36:23.813688-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:24.098512-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10956]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build2819898218/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:24.098747-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10956]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:24.103047-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:24.103124-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.289s\n"}
+{"Time":"2026-04-03T19:36:24.103205-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.29}
+{"Time":"2026-04-03T19:36:24.38609-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:24.669772-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10998]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build2050517774/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:24.67-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[10998]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:24.67391-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:24.673982-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.288s\n"}
+{"Time":"2026-04-03T19:36:24.674015-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.288}
+{"Time":"2026-04-03T19:36:24.947558-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:25.234218-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[11029]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build403116970/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:25.234405-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[11029]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:25.238301-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:25.238356-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.291s\n"}
+{"Time":"2026-04-03T19:36:25.238386-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.291}
+{"Time":"2026-04-03T19:36:25.513721-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:25.811809-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[11071]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build4199121363/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:25.811959-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[11071]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:25.815524-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:25.815606-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.302s\n"}
+{"Time":"2026-04-03T19:36:25.815636-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.302}
+{"Time":"2026-04-03T19:36:26.084361-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:26.374923-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[11112]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build1648420179/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:26.37516-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[11112]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:26.378493-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:26.378556-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.294s\n"}
+{"Time":"2026-04-03T19:36:26.378585-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.294}
+{"Time":"2026-04-03T19:36:26.647809-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:26.935112-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[11152]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build2647430509/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:26.935298-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[11152]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:26.93878-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:26.938848-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.291s\n"}
+{"Time":"2026-04-03T19:36:26.93888-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.291}
+{"Time":"2026-04-03T19:36:27.284125-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:27.566676-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[11179]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build674149301/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:27.566838-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[11179]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:27.569789-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:27.569849-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.285s\n"}
+{"Time":"2026-04-03T19:36:27.569881-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.286}
+{"Time":"2026-04-03T19:36:27.855518-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:28.145791-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[11221]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build931406502/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:28.146013-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[11221]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:28.150112-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:28.150506-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.294s\n"}
+{"Time":"2026-04-03T19:36:28.150555-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.295}
+{"Time":"2026-04-03T19:36:28.422517-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:28.708831-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[11261]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build3214713649/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:28.709052-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[11261]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:28.71252-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:28.712571-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.290s\n"}
+{"Time":"2026-04-03T19:36:28.712603-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.29}
+{"Time":"2026-04-03T19:36:28.985273-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:29.270503-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[11290]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build3007037614/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:29.270689-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[11290]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:29.273558-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:29.273612-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.288s\n"}
+{"Time":"2026-04-03T19:36:29.273641-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.288}
+{"Time":"2026-04-03T19:36:29.54546-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:29.839223-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[11332]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build2044100878/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:29.839549-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[11332]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:29.843501-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:29.843558-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.298s\n"}
+{"Time":"2026-04-03T19:36:29.843593-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.298}
+{"Time":"2026-04-03T19:36:30.108873-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:30.40788-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[11371]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build524854290/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:30.408211-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[11371]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:30.41381-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:30.413868-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.305s\n"}
+{"Time":"2026-04-03T19:36:30.413898-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.305}
+{"Time":"2026-04-03T19:36:30.685145-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:31.002521-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[11410]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build1702240458/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:31.00772-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[11410]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:31.010637-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:31.010685-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.325s\n"}
+{"Time":"2026-04-03T19:36:31.010714-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.326}
+{"Time":"2026-04-03T19:36:31.281877-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:31.575689-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[11438]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build3070754564/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:31.575948-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[11438]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:31.580063-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:31.580123-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.298s\n"}
+{"Time":"2026-04-03T19:36:31.580151-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.298}
+{"Time":"2026-04-03T19:36:31.854521-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:32.146378-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[11476]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build680565380/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:32.147062-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[11476]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:32.150835-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:32.15089-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.296s\n"}
+{"Time":"2026-04-03T19:36:32.15092-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.296}
+{"Time":"2026-04-03T19:36:32.428266-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:32.720359-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[11515]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build1147077094/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:32.720492-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[11515]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:32.724486-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:32.724552-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.296s\n"}
+{"Time":"2026-04-03T19:36:32.724583-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.296}
+{"Time":"2026-04-03T19:36:33.032001-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:33.303174-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[11542]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build2763206205/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:33.303346-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[11542]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:33.306992-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:33.307052-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.275s\n"}
+{"Time":"2026-04-03T19:36:33.307082-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.275}
+{"Time":"2026-04-03T19:36:33.589134-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:33.879053-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[11581]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build2561208089/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:33.879227-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[11581]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:33.882911-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:33.88298-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.294s\n"}
+{"Time":"2026-04-03T19:36:33.883021-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.294}
+{"Time":"2026-04-03T19:36:34.156172-05:00","Action":"start","Package":"adaptivelb/tests"}
+{"Time":"2026-04-03T19:36:34.445475-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[11619]: missing LC_UUID load command in /private/var/folders/84/_5ppmqh10qz_zxfpxbg814sm0000gn/T/go-build242513852/b001/tests.test\n"}
+{"Time":"2026-04-03T19:36:34.445793-05:00","Action":"output","Package":"adaptivelb/tests","Output":"dyld[11619]: missing LC_UUID load command\n"}
+{"Time":"2026-04-03T19:36:34.450133-05:00","Action":"output","Package":"adaptivelb/tests","Output":"signal: abort trap\n"}
+{"Time":"2026-04-03T19:36:34.450259-05:00","Action":"output","Package":"adaptivelb/tests","Output":"FAIL\tadaptivelb/tests\t0.294s\n"}
+{"Time":"2026-04-03T19:36:34.450293-05:00","Action":"fail","Package":"adaptivelb/tests","Elapsed":0.294}
+
+========== PER-TEST RESULTS (every Test* in tests/*_test.go) ==========
+(Each test was invoked with its own: go test -count=1 -run ^Name$ when names exist.)
+Tests with runner events this run: 0 / 74
+FAIL    TestReq01_GoModDeclaresModuleAdaptivelbAndGo122  [not executed — package/toolchain never reached tests]
+FAIL    TestReq02_GoBuildAllPackagesInModuleSucceeds  [not executed — package/toolchain never reached tests]
+FAIL    TestReq02b_ParentGoModHasNoVersionedThirdPartyRequires  [not executed — package/toolchain never reached tests]
+FAIL    TestReq03_LoadValidJSONReturnsNonNilConfigAndNilError  [not executed — package/toolchain never reached tests]
+FAIL    TestReq04_LoadNonexistentFileReturnsErrorWithMessage  [not executed — package/toolchain never reached tests]
+FAIL    TestReq05_LoadRejectsEmptyUpstreams  [not executed — package/toolchain never reached tests]
+FAIL    TestReq06_LoadRejectsEmptyUpstreamID  [not executed — package/toolchain never reached tests]
+FAIL    TestReq07_LoadRejectsDuplicateUpstreamIDs  [not executed — package/toolchain never reached tests]
+FAIL    TestReq08_LoadRejectsTargetBaseURLWithPathQueryFragment  [not executed — package/toolchain never reached tests]
+FAIL    TestReq09_LoadRejectsTargetBaseURLWithoutHTTPSScheme  [not executed — package/toolchain never reached tests]
+FAIL    TestReq10_LoadRejectsLatencyWindowMaxSamplesLessThanOne  [not executed — package/toolchain never reached tests]
+FAIL    TestReq11_LoadRejectsHealthIntervalLessThan100  [not executed — package/toolchain never reached tests]
+FAIL    TestReq12_LoadRejectsHealthTimeoutLessThanOne  [not executed — package/toolchain never reached tests]
+FAIL    TestReq13_LoadRejectsHealthMethodNotGETOrHEAD  [not executed — package/toolchain never reached tests]
+FAIL    TestReq14_LoadRejectsHealthPathNotStartingWithSlash  [not executed — package/toolchain never reached tests]
+FAIL    TestReq15_LoadRejectsExpectStatusMaxLessThanMin  [not executed — package/toolchain never reached tests]
+FAIL    TestReq16_LoadRejectsExpectStatusOutOfRange  [not executed — package/toolchain never reached tests]
+FAIL    TestReq17_LoadRejectsRollingWindowLessThan2  [not executed — package/toolchain never reached tests]
+FAIL    TestReq18_LoadRejectsErrorRateOpenNotInZeroOne  [not executed — package/toolchain never reached tests]
+FAIL    TestReq19_LoadRejectsProbeInitialBackoffLessThanOne  [not executed — package/toolchain never reached tests]
+FAIL    TestReq20_LoadRejectsProbeMaxBackoffLessThanInitial  [not executed — package/toolchain never reached tests]
+FAIL    TestReq21_LoadRejectsProbeTimeoutLessThanOne  [not executed — package/toolchain never reached tests]
+FAIL    TestReq22_LoadRejectsProbeMethodNotGET  [not executed — package/toolchain never reached tests]
+FAIL    TestReq23_LoadRejectsProbePathWithoutLeadingSlash  [not executed — package/toolchain never reached tests]
+FAIL    TestReq24_LoadRejectsDrainGraceNegative  [not executed — package/toolchain never reached tests]
+FAIL    TestReq25_NewEngineReturnsNonNil  [not executed — package/toolchain never reached tests]
+FAIL    TestReq26_ComputeP99ZeroWithNoSamples  [not executed — package/toolchain never reached tests]
+FAIL    TestReq27_OneSampleP99IsCeilMs  [not executed — package/toolchain never reached tests]
+FAIL    TestReq28_HundredSamplesP99Is99ms  [not executed — package/toolchain never reached tests]
+FAIL    TestReq29_RingEvictsOldestWhenExceedingWindow  [not executed — package/toolchain never reached tests]
+FAIL    TestReq30_SelectUpstreamEmptyEligibleReturnsError  [not executed — package/toolchain never reached tests]
+FAIL    TestReq31_SelectUpstreamSingleReturnsThatID  [not executed — package/toolchain never reached tests]
+FAIL    TestReq32_SelectUpstreamHighestScoreWins  [not executed — package/toolchain never reached tests]
+FAIL    TestReq33_SelectUpstreamTieBreakSmallerID  [not executed — package/toolchain never reached tests]
+FAIL    TestReq34_NewManagerNonNil  [not executed — package/toolchain never reached tests]
+FAIL    TestReq35_InitialStateClosed  [not executed — package/toolchain never reached tests]
+FAIL    TestReq36_AllFailuresInWindowOpensWhenRateExceedsThreshold  [not executed — package/toolchain never reached tests]
+FAIL    TestReq37_RateEqualThresholdDoesNotOpen  [not executed — package/toolchain never reached tests]
+FAIL    TestReq38_AfterCloseViaProbeANewFullWindowOfFailuresOpensAgain  [not executed — package/toolchain never reached tests]
+FAIL    TestReq39_TransportErrorCountsFailureRegardlessOfStatus  [not executed — package/toolchain never reached tests]
+FAIL    TestReq40_Status500CountsFailure  [not executed — package/toolchain never reached tests]
+FAIL    TestReq41_Status200To499Success  [not executed — package/toolchain never reached tests]
+FAIL    TestReq42_NewCheckerNonNil  [not executed — package/toolchain never reached tests]
+FAIL    TestReq43_IsHealthyFalseBeforeRunCompletesFirstCheck  [not executed — package/toolchain never reached tests]
+FAIL    TestReq44_ServerNewWithValidConfigReturnsServer  [not executed — package/toolchain never reached tests]
+FAIL    TestReq45_ServerNewNilConfigReturnsError  [not executed — package/toolchain never reached tests]
+FAIL    TestReq46_47_48_49_MetricsEndpointBasics  [not executed — package/toolchain never reached tests]
+FAIL    TestReq50_MetricsUpstreamsSortedByUpstreamID  [not executed — package/toolchain never reached tests]
+FAIL    TestReq51_52_53_54_55_UpstreamMetricsFields  [not executed — package/toolchain never reached tests]
+FAIL    TestReq56_ProxyNoEligibleReturns503  [not executed — package/toolchain never reached tests]
+FAIL    TestReq57_ProxyPreservesMethodPathQuery  [not executed — package/toolchain never reached tests]
+FAIL    TestReq58_ProxyForwardsPOSTBody  [not executed — package/toolchain never reached tests]
+FAIL    TestReq59_ProxyDoesNotForwardConnectionHeader  [not executed — package/toolchain never reached tests]
+FAIL    TestReq60_ProxySetsHostFromTargetBaseURL  [not executed — package/toolchain never reached tests]
+FAIL    TestReq61_ProxyReturnsUpstreamStatusCode  [not executed — package/toolchain never reached tests]
+FAIL    TestReq62_DrainValidUpstreamReturns202EmptyBody  [not executed — package/toolchain never reached tests]
+FAIL    TestReq63_DrainUnknownUpstream404  [not executed — package/toolchain never reached tests]
+FAIL    TestReq64_AfterDrainUpstreamNotSelected  [not executed — package/toolchain never reached tests]
+FAIL    TestReq65_AfterUpstreamRemovedDrainReturns404  [not executed — package/toolchain never reached tests]
+FAIL    TestReq66_AdminUndefinedRoute404EmptyBody  [not executed — package/toolchain never reached tests]
+FAIL    TestReq67_BinaryAcceptsConfigFlagAndRuns  [not executed — package/toolchain never reached tests]
+FAIL    TestReq68_ProcessExitsCodeOneOnInvalidConfigPath  [not executed — package/toolchain never reached tests]
+FAIL    TestReq69_ProxyAddrEmptyBeforeStartNonEmptyAfter  [not executed — package/toolchain never reached tests]
+FAIL    TestReq70_AdminAddrEmptyBeforeStartNonEmptyAfter  [not executed — package/toolchain never reached tests]
+FAIL    TestReq71_MetricsSnapshotMatchesHTTPEndpoint  [not executed — package/toolchain never reached tests]
+FAIL    TestReq72_HealthAndProbesDoNotPopulateBalancerLatencyWindow  [not executed — package/toolchain never reached tests]
+FAIL    TestReq73_OnlySuccessfulProxyLatenciesRecordedInRing  [not executed — package/toolchain never reached tests]
+FAIL    TestReq74_HealthMarksUnhealthyOnBadNetworkOrTimeout  [not executed — package/toolchain never reached tests]
+FAIL    TestReq75_HealthUnhealthyWhenStatusOutsideRange  [not executed — package/toolchain never reached tests]
+FAIL    TestReq76_HealthHealthyWhenStatusInsideRange  [not executed — package/toolchain never reached tests]
+FAIL    TestReq77_RecoveryProbeSuccessClosesBreaker  [not executed — package/toolchain never reached tests]
+FAIL    TestReq78_ProbeFailureIncreasesBackoffCapped  [not executed — package/toolchain never reached tests]
+FAIL    TestReq79_SuccessfulProbeResetsBackoff  [not executed — package/toolchain never reached tests]
+FAIL    TestReq80_DrainGraceExpiresReturns502ToClient  [not executed — package/toolchain never reached tests]
+========== END PER-TEST RESULTS ==========

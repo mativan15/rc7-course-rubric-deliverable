@@ -1,0 +1,300 @@
+{
+  "tests": [
+    {
+      "name": "TestReq01_GoModDeclaresModuleAdaptivelbAndGo122",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq02_GoBuildAllPackagesInModuleSucceeds",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq02b_ParentGoModHasNoVersionedThirdPartyRequires",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq03_LoadValidJSONReturnsNonNilConfigAndNilError",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq04_LoadNonexistentFileReturnsErrorWithMessage",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq05_LoadRejectsEmptyUpstreams",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq06_LoadRejectsEmptyUpstreamID",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq07_LoadRejectsDuplicateUpstreamIDs",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq08_LoadRejectsTargetBaseURLWithPathQueryFragment",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq09_LoadRejectsTargetBaseURLWithoutHTTPSScheme",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq10_LoadRejectsLatencyWindowMaxSamplesLessThanOne",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq11_LoadRejectsHealthIntervalLessThan100",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq12_LoadRejectsHealthTimeoutLessThanOne",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq13_LoadRejectsHealthMethodNotGETOrHEAD",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq14_LoadRejectsHealthPathNotStartingWithSlash",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq15_LoadRejectsExpectStatusMaxLessThanMin",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq16_LoadRejectsExpectStatusOutOfRange",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq17_LoadRejectsRollingWindowLessThan2",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq18_LoadRejectsErrorRateOpenNotInZeroOne",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq19_LoadRejectsProbeInitialBackoffLessThanOne",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq20_LoadRejectsProbeMaxBackoffLessThanInitial",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq21_LoadRejectsProbeTimeoutLessThanOne",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq22_LoadRejectsProbeMethodNotGET",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq23_LoadRejectsProbePathWithoutLeadingSlash",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq24_LoadRejectsDrainGraceNegative",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq25_NewEngineReturnsNonNil",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq26_ComputeP99ZeroWithNoSamples",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq27_OneSampleP99IsCeilMs",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq28_HundredSamplesP99Is99ms",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq29_RingEvictsOldestWhenExceedingWindow",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq30_SelectUpstreamEmptyEligibleReturnsError",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq31_SelectUpstreamSingleReturnsThatID",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq32_SelectUpstreamHighestScoreWins",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq33_SelectUpstreamTieBreakSmallerID",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq34_NewManagerNonNil",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq35_InitialStateClosed",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq36_AllFailuresInWindowOpensWhenRateExceedsThreshold",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq37_RateEqualThresholdDoesNotOpen",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq38_AfterCloseViaProbeANewFullWindowOfFailuresOpensAgain",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq39_TransportErrorCountsFailureRegardlessOfStatus",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq40_Status500CountsFailure",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq41_Status200To499Success",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq42_NewCheckerNonNil",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq43_IsHealthyFalseBeforeRunCompletesFirstCheck",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq44_ServerNewWithValidConfigReturnsServer",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq45_ServerNewNilConfigReturnsError",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq46_47_48_49_MetricsEndpointBasics",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq50_MetricsUpstreamsSortedByUpstreamID",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq51_52_53_54_55_UpstreamMetricsFields",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq56_ProxyNoEligibleReturns503",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq57_ProxyPreservesMethodPathQuery",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq58_ProxyForwardsPOSTBody",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq59_ProxyDoesNotForwardConnectionHeader",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq60_ProxySetsHostFromTargetBaseURL",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq61_ProxyReturnsUpstreamStatusCode",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq62_DrainValidUpstreamReturns202EmptyBody",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq63_DrainUnknownUpstream404",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq64_AfterDrainUpstreamNotSelected",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq65_AfterUpstreamRemovedDrainReturns404",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq66_AdminUndefinedRoute404EmptyBody",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq67_BinaryAcceptsConfigFlagAndRuns",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq68_ProcessExitsCodeOneOnInvalidConfigPath",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq69_ProxyAddrEmptyBeforeStartNonEmptyAfter",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq70_AdminAddrEmptyBeforeStartNonEmptyAfter",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq71_MetricsSnapshotMatchesHTTPEndpoint",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq72_HealthAndProbesDoNotPopulateBalancerLatencyWindow",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq73_OnlySuccessfulProxyLatenciesRecordedInRing",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq74_HealthMarksUnhealthyOnBadNetworkOrTimeout",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq75_HealthUnhealthyWhenStatusOutsideRange",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq76_HealthHealthyWhenStatusInsideRange",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq77_RecoveryProbeSuccessClosesBreaker",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq78_ProbeFailureIncreasesBackoffCapped",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq79_SuccessfulProbeResetsBackoff",
+      "status": "PASSED"
+    },
+    {
+      "name": "TestReq80_DrainGraceExpiresReturns502ToClient",
+      "status": "PASSED"
+    }
+  ]
+}

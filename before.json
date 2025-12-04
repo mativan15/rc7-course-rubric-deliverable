@@ -1,0 +1,300 @@
+{
+  "tests": [
+    {
+      "name": "TestReq01_GoModDeclaresModuleAdaptivelbAndGo122",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq02_GoBuildAllPackagesInModuleSucceeds",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq02b_ParentGoModHasNoVersionedThirdPartyRequires",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq03_LoadValidJSONReturnsNonNilConfigAndNilError",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq04_LoadNonexistentFileReturnsErrorWithMessage",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq05_LoadRejectsEmptyUpstreams",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq06_LoadRejectsEmptyUpstreamID",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq07_LoadRejectsDuplicateUpstreamIDs",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq08_LoadRejectsTargetBaseURLWithPathQueryFragment",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq09_LoadRejectsTargetBaseURLWithoutHTTPSScheme",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq10_LoadRejectsLatencyWindowMaxSamplesLessThanOne",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq11_LoadRejectsHealthIntervalLessThan100",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq12_LoadRejectsHealthTimeoutLessThanOne",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq13_LoadRejectsHealthMethodNotGETOrHEAD",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq14_LoadRejectsHealthPathNotStartingWithSlash",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq15_LoadRejectsExpectStatusMaxLessThanMin",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq16_LoadRejectsExpectStatusOutOfRange",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq17_LoadRejectsRollingWindowLessThan2",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq18_LoadRejectsErrorRateOpenNotInZeroOne",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq19_LoadRejectsProbeInitialBackoffLessThanOne",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq20_LoadRejectsProbeMaxBackoffLessThanInitial",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq21_LoadRejectsProbeTimeoutLessThanOne",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq22_LoadRejectsProbeMethodNotGET",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq23_LoadRejectsProbePathWithoutLeadingSlash",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq24_LoadRejectsDrainGraceNegative",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq25_NewEngineReturnsNonNil",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq26_ComputeP99ZeroWithNoSamples",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq27_OneSampleP99IsCeilMs",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq28_HundredSamplesP99Is99ms",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq29_RingEvictsOldestWhenExceedingWindow",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq30_SelectUpstreamEmptyEligibleReturnsError",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq31_SelectUpstreamSingleReturnsThatID",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq32_SelectUpstreamHighestScoreWins",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq33_SelectUpstreamTieBreakSmallerID",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq34_NewManagerNonNil",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq35_InitialStateClosed",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq36_AllFailuresInWindowOpensWhenRateExceedsThreshold",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq37_RateEqualThresholdDoesNotOpen",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq38_AfterCloseViaProbeANewFullWindowOfFailuresOpensAgain",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq39_TransportErrorCountsFailureRegardlessOfStatus",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq40_Status500CountsFailure",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq41_Status200To499Success",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq42_NewCheckerNonNil",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq43_IsHealthyFalseBeforeRunCompletesFirstCheck",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq44_ServerNewWithValidConfigReturnsServer",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq45_ServerNewNilConfigReturnsError",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq46_47_48_49_MetricsEndpointBasics",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq50_MetricsUpstreamsSortedByUpstreamID",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq51_52_53_54_55_UpstreamMetricsFields",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq56_ProxyNoEligibleReturns503",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq57_ProxyPreservesMethodPathQuery",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq58_ProxyForwardsPOSTBody",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq59_ProxyDoesNotForwardConnectionHeader",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq60_ProxySetsHostFromTargetBaseURL",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq61_ProxyReturnsUpstreamStatusCode",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq62_DrainValidUpstreamReturns202EmptyBody",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq63_DrainUnknownUpstream404",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq64_AfterDrainUpstreamNotSelected",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq65_AfterUpstreamRemovedDrainReturns404",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq66_AdminUndefinedRoute404EmptyBody",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq67_BinaryAcceptsConfigFlagAndRuns",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq68_ProcessExitsCodeOneOnInvalidConfigPath",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq69_ProxyAddrEmptyBeforeStartNonEmptyAfter",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq70_AdminAddrEmptyBeforeStartNonEmptyAfter",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq71_MetricsSnapshotMatchesHTTPEndpoint",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq72_HealthAndProbesDoNotPopulateBalancerLatencyWindow",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq73_OnlySuccessfulProxyLatenciesRecordedInRing",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq74_HealthMarksUnhealthyOnBadNetworkOrTimeout",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq75_HealthUnhealthyWhenStatusOutsideRange",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq76_HealthHealthyWhenStatusInsideRange",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq77_RecoveryProbeSuccessClosesBreaker",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq78_ProbeFailureIncreasesBackoffCapped",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq79_SuccessfulProbeResetsBackoff",
+      "status": "FAILED"
+    },
+    {
+      "name": "TestReq80_DrainGraceExpiresReturns502ToClient",
+      "status": "FAILED"
+    }
+  ]
+}

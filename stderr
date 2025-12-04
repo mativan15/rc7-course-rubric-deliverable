@@ -1,0 +1,154 @@
+Running each Test* in a separate 'go test -run ^Name$' invocation so every test is started by the Go runner.
+----- go test -run ^TestReq01_GoModDeclaresModuleAdaptivelbAndGo122$ -----
+----- go test -run ^TestReq02_GoBuildAllPackagesInModuleSucceeds$ -----
+----- go test -run ^TestReq02b_ParentGoModHasNoVersionedThirdPartyRequires$ -----
+----- go test -run ^TestReq03_LoadValidJSONReturnsNonNilConfigAndNilError$ -----
+----- go test -run ^TestReq04_LoadNonexistentFileReturnsErrorWithMessage$ -----
+----- go test -run ^TestReq05_LoadRejectsEmptyUpstreams$ -----
+----- go test -run ^TestReq06_LoadRejectsEmptyUpstreamID$ -----
+----- go test -run ^TestReq07_LoadRejectsDuplicateUpstreamIDs$ -----
+----- go test -run ^TestReq08_LoadRejectsTargetBaseURLWithPathQueryFragment$ -----
+----- go test -run ^TestReq09_LoadRejectsTargetBaseURLWithoutHTTPSScheme$ -----
+----- go test -run ^TestReq10_LoadRejectsLatencyWindowMaxSamplesLessThanOne$ -----
+----- go test -run ^TestReq11_LoadRejectsHealthIntervalLessThan100$ -----
+----- go test -run ^TestReq12_LoadRejectsHealthTimeoutLessThanOne$ -----
+----- go test -run ^TestReq13_LoadRejectsHealthMethodNotGETOrHEAD$ -----
+----- go test -run ^TestReq14_LoadRejectsHealthPathNotStartingWithSlash$ -----
+----- go test -run ^TestReq15_LoadRejectsExpectStatusMaxLessThanMin$ -----
+----- go test -run ^TestReq16_LoadRejectsExpectStatusOutOfRange$ -----
+----- go test -run ^TestReq17_LoadRejectsRollingWindowLessThan2$ -----
+----- go test -run ^TestReq18_LoadRejectsErrorRateOpenNotInZeroOne$ -----
+----- go test -run ^TestReq19_LoadRejectsProbeInitialBackoffLessThanOne$ -----
+----- go test -run ^TestReq20_LoadRejectsProbeMaxBackoffLessThanInitial$ -----
+----- go test -run ^TestReq21_LoadRejectsProbeTimeoutLessThanOne$ -----
+----- go test -run ^TestReq22_LoadRejectsProbeMethodNotGET$ -----
+----- go test -run ^TestReq23_LoadRejectsProbePathWithoutLeadingSlash$ -----
+----- go test -run ^TestReq24_LoadRejectsDrainGraceNegative$ -----
+----- go test -run ^TestReq25_NewEngineReturnsNonNil$ -----
+----- go test -run ^TestReq26_ComputeP99ZeroWithNoSamples$ -----
+----- go test -run ^TestReq27_OneSampleP99IsCeilMs$ -----
+----- go test -run ^TestReq28_HundredSamplesP99Is99ms$ -----
+----- go test -run ^TestReq29_RingEvictsOldestWhenExceedingWindow$ -----
+----- go test -run ^TestReq30_SelectUpstreamEmptyEligibleReturnsError$ -----
+----- go test -run ^TestReq31_SelectUpstreamSingleReturnsThatID$ -----
+----- go test -run ^TestReq32_SelectUpstreamHighestScoreWins$ -----
+----- go test -run ^TestReq33_SelectUpstreamTieBreakSmallerID$ -----
+----- go test -run ^TestReq34_NewManagerNonNil$ -----
+----- go test -run ^TestReq35_InitialStateClosed$ -----
+----- go test -run ^TestReq36_AllFailuresInWindowOpensWhenRateExceedsThreshold$ -----
+----- go test -run ^TestReq37_RateEqualThresholdDoesNotOpen$ -----
+----- go test -run ^TestReq38_AfterCloseViaProbeANewFullWindowOfFailuresOpensAgain$ -----
+----- go test -run ^TestReq39_TransportErrorCountsFailureRegardlessOfStatus$ -----
+----- go test -run ^TestReq40_Status500CountsFailure$ -----
+----- go test -run ^TestReq41_Status200To499Success$ -----
+----- go test -run ^TestReq42_NewCheckerNonNil$ -----
+----- go test -run ^TestReq43_IsHealthyFalseBeforeRunCompletesFirstCheck$ -----
+----- go test -run ^TestReq44_ServerNewWithValidConfigReturnsServer$ -----
+----- go test -run ^TestReq45_ServerNewNilConfigReturnsError$ -----
+----- go test -run ^TestReq46_47_48_49_MetricsEndpointBasics$ -----
+----- go test -run ^TestReq50_MetricsUpstreamsSortedByUpstreamID$ -----
+----- go test -run ^TestReq51_52_53_54_55_UpstreamMetricsFields$ -----
+----- go test -run ^TestReq56_ProxyNoEligibleReturns503$ -----
+----- go test -run ^TestReq57_ProxyPreservesMethodPathQuery$ -----
+----- go test -run ^TestReq58_ProxyForwardsPOSTBody$ -----
+----- go test -run ^TestReq59_ProxyDoesNotForwardConnectionHeader$ -----
+----- go test -run ^TestReq60_ProxySetsHostFromTargetBaseURL$ -----
+----- go test -run ^TestReq61_ProxyReturnsUpstreamStatusCode$ -----
+----- go test -run ^TestReq62_DrainValidUpstreamReturns202EmptyBody$ -----
+----- go test -run ^TestReq63_DrainUnknownUpstream404$ -----
+----- go test -run ^TestReq64_AfterDrainUpstreamNotSelected$ -----
+----- go test -run ^TestReq65_AfterUpstreamRemovedDrainReturns404$ -----
+----- go test -run ^TestReq66_AdminUndefinedRoute404EmptyBody$ -----
+----- go test -run ^TestReq67_BinaryAcceptsConfigFlagAndRuns$ -----
+----- go test -run ^TestReq68_ProcessExitsCodeOneOnInvalidConfigPath$ -----
+----- go test -run ^TestReq69_ProxyAddrEmptyBeforeStartNonEmptyAfter$ -----
+----- go test -run ^TestReq70_AdminAddrEmptyBeforeStartNonEmptyAfter$ -----
+----- go test -run ^TestReq71_MetricsSnapshotMatchesHTTPEndpoint$ -----
+----- go test -run ^TestReq72_HealthAndProbesDoNotPopulateBalancerLatencyWindow$ -----
+----- go test -run ^TestReq73_OnlySuccessfulProxyLatenciesRecordedInRing$ -----
+----- go test -run ^TestReq74_HealthMarksUnhealthyOnBadNetworkOrTimeout$ -----
+----- go test -run ^TestReq75_HealthUnhealthyWhenStatusOutsideRange$ -----
+----- go test -run ^TestReq76_HealthHealthyWhenStatusInsideRange$ -----
+----- go test -run ^TestReq77_RecoveryProbeSuccessClosesBreaker$ -----
+----- go test -run ^TestReq78_ProbeFailureIncreasesBackoffCapped$ -----
+----- go test -run ^TestReq79_SuccessfulProbeResetsBackoff$ -----
+----- go test -run ^TestReq80_DrainGraceExpiresReturns502ToClient$ -----
+
+========== PER-TEST RESULTS (every Test* in tests/*_test.go) ==========
+(Each test was invoked with its own: go test -count=1 -run ^Name$ when names exist.)
+Tests with runner events this run: 0 / 74
+FAIL    TestReq01_GoModDeclaresModuleAdaptivelbAndGo122  [not executed — package/toolchain never reached tests]
+FAIL    TestReq02_GoBuildAllPackagesInModuleSucceeds  [not executed — package/toolchain never reached tests]
+FAIL    TestReq02b_ParentGoModHasNoVersionedThirdPartyRequires  [not executed — package/toolchain never reached tests]
+FAIL    TestReq03_LoadValidJSONReturnsNonNilConfigAndNilError  [not executed — package/toolchain never reached tests]
+FAIL    TestReq04_LoadNonexistentFileReturnsErrorWithMessage  [not executed — package/toolchain never reached tests]
+FAIL    TestReq05_LoadRejectsEmptyUpstreams  [not executed — package/toolchain never reached tests]
+FAIL    TestReq06_LoadRejectsEmptyUpstreamID  [not executed — package/toolchain never reached tests]
+FAIL    TestReq07_LoadRejectsDuplicateUpstreamIDs  [not executed — package/toolchain never reached tests]
+FAIL    TestReq08_LoadRejectsTargetBaseURLWithPathQueryFragment  [not executed — package/toolchain never reached tests]
+FAIL    TestReq09_LoadRejectsTargetBaseURLWithoutHTTPSScheme  [not executed — package/toolchain never reached tests]
+FAIL    TestReq10_LoadRejectsLatencyWindowMaxSamplesLessThanOne  [not executed — package/toolchain never reached tests]
+FAIL    TestReq11_LoadRejectsHealthIntervalLessThan100  [not executed — package/toolchain never reached tests]
+FAIL    TestReq12_LoadRejectsHealthTimeoutLessThanOne  [not executed — package/toolchain never reached tests]
+FAIL    TestReq13_LoadRejectsHealthMethodNotGETOrHEAD  [not executed — package/toolchain never reached tests]
+FAIL    TestReq14_LoadRejectsHealthPathNotStartingWithSlash  [not executed — package/toolchain never reached tests]
+FAIL    TestReq15_LoadRejectsExpectStatusMaxLessThanMin  [not executed — package/toolchain never reached tests]
+FAIL    TestReq16_LoadRejectsExpectStatusOutOfRange  [not executed — package/toolchain never reached tests]
+FAIL    TestReq17_LoadRejectsRollingWindowLessThan2  [not executed — package/toolchain never reached tests]
+FAIL    TestReq18_LoadRejectsErrorRateOpenNotInZeroOne  [not executed — package/toolchain never reached tests]
+FAIL    TestReq19_LoadRejectsProbeInitialBackoffLessThanOne  [not executed — package/toolchain never reached tests]
+FAIL    TestReq20_LoadRejectsProbeMaxBackoffLessThanInitial  [not executed — package/toolchain never reached tests]
+FAIL    TestReq21_LoadRejectsProbeTimeoutLessThanOne  [not executed — package/toolchain never reached tests]
+FAIL    TestReq22_LoadRejectsProbeMethodNotGET  [not executed — package/toolchain never reached tests]
+FAIL    TestReq23_LoadRejectsProbePathWithoutLeadingSlash  [not executed — package/toolchain never reached tests]
+FAIL    TestReq24_LoadRejectsDrainGraceNegative  [not executed — package/toolchain never reached tests]
+FAIL    TestReq25_NewEngineReturnsNonNil  [not executed — package/toolchain never reached tests]
+FAIL    TestReq26_ComputeP99ZeroWithNoSamples  [not executed — package/toolchain never reached tests]
+FAIL    TestReq27_OneSampleP99IsCeilMs  [not executed — package/toolchain never reached tests]
+FAIL    TestReq28_HundredSamplesP99Is99ms  [not executed — package/toolchain never reached tests]
+FAIL    TestReq29_RingEvictsOldestWhenExceedingWindow  [not executed — package/toolchain never reached tests]
+FAIL    TestReq30_SelectUpstreamEmptyEligibleReturnsError  [not executed — package/toolchain never reached tests]
+FAIL    TestReq31_SelectUpstreamSingleReturnsThatID  [not executed — package/toolchain never reached tests]
+FAIL    TestReq32_SelectUpstreamHighestScoreWins  [not executed — package/toolchain never reached tests]
+FAIL    TestReq33_SelectUpstreamTieBreakSmallerID  [not executed — package/toolchain never reached tests]
+FAIL    TestReq34_NewManagerNonNil  [not executed — package/toolchain never reached tests]
+FAIL    TestReq35_InitialStateClosed  [not executed — package/toolchain never reached tests]
+FAIL    TestReq36_AllFailuresInWindowOpensWhenRateExceedsThreshold  [not executed — package/toolchain never reached tests]
+FAIL    TestReq37_RateEqualThresholdDoesNotOpen  [not executed — package/toolchain never reached tests]
+FAIL    TestReq38_AfterCloseViaProbeANewFullWindowOfFailuresOpensAgain  [not executed — package/toolchain never reached tests]
+FAIL    TestReq39_TransportErrorCountsFailureRegardlessOfStatus  [not executed — package/toolchain never reached tests]
+FAIL    TestReq40_Status500CountsFailure  [not executed — package/toolchain never reached tests]
+FAIL    TestReq41_Status200To499Success  [not executed — package/toolchain never reached tests]
+FAIL    TestReq42_NewCheckerNonNil  [not executed — package/toolchain never reached tests]
+FAIL    TestReq43_IsHealthyFalseBeforeRunCompletesFirstCheck  [not executed — package/toolchain never reached tests]
+FAIL    TestReq44_ServerNewWithValidConfigReturnsServer  [not executed — package/toolchain never reached tests]
+FAIL    TestReq45_ServerNewNilConfigReturnsError  [not executed — package/toolchain never reached tests]
+FAIL    TestReq46_47_48_49_MetricsEndpointBasics  [not executed — package/toolchain never reached tests]
+FAIL    TestReq50_MetricsUpstreamsSortedByUpstreamID  [not executed — package/toolchain never reached tests]
+FAIL    TestReq51_52_53_54_55_UpstreamMetricsFields  [not executed — package/toolchain never reached tests]
+FAIL    TestReq56_ProxyNoEligibleReturns503  [not executed — package/toolchain never reached tests]
+FAIL    TestReq57_ProxyPreservesMethodPathQuery  [not executed — package/toolchain never reached tests]
+FAIL    TestReq58_ProxyForwardsPOSTBody  [not executed — package/toolchain never reached tests]
+FAIL    TestReq59_ProxyDoesNotForwardConnectionHeader  [not executed — package/toolchain never reached tests]
+FAIL    TestReq60_ProxySetsHostFromTargetBaseURL  [not executed — package/toolchain never reached tests]
+FAIL    TestReq61_ProxyReturnsUpstreamStatusCode  [not executed — package/toolchain never reached tests]
+FAIL    TestReq62_DrainValidUpstreamReturns202EmptyBody  [not executed — package/toolchain never reached tests]
+FAIL    TestReq63_DrainUnknownUpstream404  [not executed — package/toolchain never reached tests]
+FAIL    TestReq64_AfterDrainUpstreamNotSelected  [not executed — package/toolchain never reached tests]
+FAIL    TestReq65_AfterUpstreamRemovedDrainReturns404  [not executed — package/toolchain never reached tests]
+FAIL    TestReq66_AdminUndefinedRoute404EmptyBody  [not executed — package/toolchain never reached tests]
+FAIL    TestReq67_BinaryAcceptsConfigFlagAndRuns  [not executed — package/toolchain never reached tests]
+FAIL    TestReq68_ProcessExitsCodeOneOnInvalidConfigPath  [not executed — package/toolchain never reached tests]
+FAIL    TestReq69_ProxyAddrEmptyBeforeStartNonEmptyAfter  [not executed — package/toolchain never reached tests]
+FAIL    TestReq70_AdminAddrEmptyBeforeStartNonEmptyAfter  [not executed — package/toolchain never reached tests]
+FAIL    TestReq71_MetricsSnapshotMatchesHTTPEndpoint  [not executed — package/toolchain never reached tests]
+FAIL    TestReq72_HealthAndProbesDoNotPopulateBalancerLatencyWindow  [not executed — package/toolchain never reached tests]
+FAIL    TestReq73_OnlySuccessfulProxyLatenciesRecordedInRing  [not executed — package/toolchain never reached tests]
+FAIL    TestReq74_HealthMarksUnhealthyOnBadNetworkOrTimeout  [not executed — package/toolchain never reached tests]
+FAIL    TestReq75_HealthUnhealthyWhenStatusOutsideRange  [not executed — package/toolchain never reached tests]
+FAIL    TestReq76_HealthHealthyWhenStatusInsideRange  [not executed — package/toolchain never reached tests]
+FAIL    TestReq77_RecoveryProbeSuccessClosesBreaker  [not executed — package/toolchain never reached tests]
+FAIL    TestReq78_ProbeFailureIncreasesBackoffCapped  [not executed — package/toolchain never reached tests]
+FAIL    TestReq79_SuccessfulProbeResetsBackoff  [not executed — package/toolchain never reached tests]
+FAIL    TestReq80_DrainGraceExpiresReturns502ToClient  [not executed — package/toolchain never reached tests]
+========== END PER-TEST RESULTS ==========
