@@ -1,0 +1,1745 @@
+================================================================================
+FILE: balancer_engine_test.go
+PATH: /Users/ivansardonmedina/Code/Outlier/RC7/tests/balancer_engine_test.go
+================================================================================
+package tests
+
+import (
+	"math"
+	"strings"
+	"testing"
+	"time"
+
+	"adaptivelb/internal/balancer"
+)
+
+// Requirements 25–33, 73 (73 covered in server integration).
+
+func TestReq25_NewEngineReturnsNonNil(t *testing.T) {
+	e := balancer.NewEngine(10)
+	if e == nil {
+		t.Fatal("expected non-nil engine")
+	}
+}
+
+func TestReq26_ComputeP99ZeroWithNoSamples(t *testing.T) {
+	e := balancer.NewEngine(10)
+	if v := e.ComputeP99Millis("u1"); v != 0 {
+		t.Fatalf("p99: got %d want 0", v)
+	}
+}
+
+func TestReq27_OneSampleP99IsCeilMs(t *testing.T) {
+	e := balancer.NewEngine(10)
+	d := 1234567 * time.Microsecond // ~1234.567ms
+	e.RecordSuccessfulLatency("u1", d)
+	want := int(math.Ceil(d.Seconds() * 1000))
+	if got := e.ComputeP99Millis("u1"); got != want {
+		t.Fatalf("p99: got %d want %d", got, want)
+	}
+}
+
+func TestReq28_HundredSamplesP99Is99ms(t *testing.T) {
+	e := balancer.NewEngine(100)
+	for i := 1; i <= 100; i++ {
+		e.RecordSuccessfulLatency("u1", time.Duration(i)*time.Millisecond)
+	}
+	n := 100
+	idx := int(math.Ceil(0.99*float64(n))) - 1
+	if idx != 98 {
+		t.Fatalf("test setup idx: got %d want 98", idx)
+	}
+	if got := e.ComputeP99Millis("u1"); got != 99 {
+		t.Fatalf("p99: got %d want 99", got)
+	}
+}
+
+func TestReq29_RingEvictsOldestWhenExceedingWindow(t *testing.T) {
+	e := balancer.NewEngine(3)
+	e.RecordSuccessfulLatency("u1", 100*time.Millisecond)
+	e.RecordSuccessfulLatency("u1", 1*time.Millisecond)
+	e.RecordSuccessfulLatency("u1", 2*time.Millisecond)
+	e.RecordSuccessfulLatency("u1", 3*time.Millisecond)
+	// ring should be 1,2,3 ms — 100ms evicted
+	if got := e.ComputeP99Millis("u1"); got != 3 {
+		t.Fatalf("p99 after eviction: got %d want 3 (samples 1,2,3 ms)", got)
+	}
+}
+
+func TestReq30_SelectUpstreamEmptyEligibleReturnsError(t *testing.T) {
+	e := balancer.NewEngine(10)
+	_, err := e.SelectUpstream(nil)
+	if err == nil {
+		t.Fatal("expected error")
+	}
+	if strings.TrimSpace(err.Error()) == "" {
+		t.Fatal("expected non-empty error message")
+	}
+	_, err = e.SelectUpstream([]string{})
+	if err == nil {
+		t.Fatal("expected error for empty slice")
+	}
+}
+
+func TestReq31_SelectUpstreamSingleReturnsThatID(t *testing.T) {
+	e := balancer.NewEngine(10)
+	id, err := e.SelectUpstream([]string{"only"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if id != "only" {
+		t.Fatalf("got %q", id)
+	}
+}
+
+func TestReq32_SelectUpstreamHighestScoreWins(t *testing.T) {
+	e := balancer.NewEngine(50)
+	for i := 0; i < 20; i++ {
+		e.RecordSuccessfulLatency("slow", 80*time.Millisecond)
+		e.RecordSuccessfulLatency("fast", 1*time.Millisecond)
+	}
+	id, err := e.SelectUpstream([]string{"slow", "fast"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if id != "fast" {
+		t.Fatalf("expected fast (lower p99), got %q", id)
+	}
+}
+
+func TestReq33_SelectUpstreamTieBreakSmallerID(t *testing.T) {
+	e := balancer.NewEngine(20)
+	for i := 0; i < 10; i++ {
+		e.RecordSuccessfulLatency("a", 5*time.Millisecond)
+		e.RecordSuccessfulLatency("b", 5*time.Millisecond)
+	}
+	id, err := e.SelectUpstream([]string{"b", "a"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if id != "a" {
+		t.Fatalf("tie-break: got %q want a", id)
+	}
+}
+
+
+================================================================================
+FILE: circuit_breaker_test.go
+PATH: /Users/ivansardonmedina/Code/Outlier/RC7/tests/circuit_breaker_test.go
+================================================================================
+package tests
+
+import (
+	"context"
+	"net/http"
+	"net/http/httptest"
+	"net/url"
+	"sync"
+	"sync/atomic"
+	"testing"
+	"time"
+
+	"adaptivelb/internal/circuit"
+	"adaptivelb/internal/config"
+)
+
+func testCircuitCfg() config.CircuitBreakerConfig {
+	return config.CircuitBreakerConfig{
+		RollingWindowRequests:   4,
+		ErrorRateOpen:           0.75,
+		ProbeInitialBackoffMS:   20,
+		ProbeMaxBackoffMS:       200,
+		ProbeTimeoutMS:          2000,
+		ProbeMethod:             "GET",
+		ProbePath:               "/probe",
+	}
+}
+
+// Requirements 34–41, 36–38, 77–79.
+
+func TestReq34_NewManagerNonNil(t *testing.T) {
+	m := circuit.NewManager(testCircuitCfg())
+	if m == nil {
+		t.Fatal("nil manager")
+	}
+}
+
+func TestReq35_InitialStateClosed(t *testing.T) {
+	m := circuit.NewManager(testCircuitCfg())
+	if m.State("any") != circuit.StateClosed {
+		t.Fatalf("want closed, got %q", m.State("any"))
+	}
+}
+
+func TestReq36_AllFailuresInWindowOpensWhenRateExceedsThreshold(t *testing.T) {
+	cfg := testCircuitCfg()
+	cfg.RollingWindowRequests = 2
+	cfg.ErrorRateOpen = 0.5
+	m := circuit.NewManager(cfg)
+	m.ObserveProxyResult("u", true, 0)
+	m.ObserveProxyResult("u", true, 0)
+	if m.State("u") != circuit.StateOpen {
+		t.Fatalf("expected open, got %q", m.State("u"))
+	}
+}
+
+func TestReq37_RateEqualThresholdDoesNotOpen(t *testing.T) {
+	cfg := testCircuitCfg()
+	cfg.RollingWindowRequests = 4
+	cfg.ErrorRateOpen = 0.75
+	m := circuit.NewManager(cfg)
+	m.ObserveProxyResult("u", true, 0)
+	m.ObserveProxyResult("u", true, 0)
+	m.ObserveProxyResult("u", true, 0)
+	m.ObserveProxyResult("u", false, 200)
+	// 3/4 = 0.75, not > 0.75
+	if m.State("u") != circuit.StateClosed {
+		t.Fatalf("expected closed, got %q", m.State("u"))
+	}
+}
+
+func TestReq38_AfterCloseViaProbeANewFullWindowOfFailuresOpensAgain(t *testing.T) {
+	var failProbe atomic.Bool
+	failProbe.Store(true)
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/probe" {
+			http.NotFound(w, r)
+			return
+		}
+		if failProbe.Load() {
+			w.WriteHeader(http.StatusInternalServerError)
+			return
+		}
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer srv.Close()
+	u, _ := url.Parse(srv.URL)
+
+	cfg := testCircuitCfg()
+	cfg.RollingWindowRequests = 2
+	cfg.ErrorRateOpen = 0.5
+	cfg.ProbeInitialBackoffMS = 10
+	cfg.ProbeMaxBackoffMS = 80
+	mgr := circuit.NewManager(cfg)
+	mgr.ObserveProxyResult("u", true, 0)
+	mgr.ObserveProxyResult("u", true, 0)
+	if mgr.State("u") != circuit.StateOpen {
+		t.Fatal("setup: breaker must start open")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+	defer cancel()
+	client := &http.Client{Timeout: 2 * time.Second}
+	go mgr.RunRecoveryLoops(ctx, client, map[string]*url.URL{"u": u})
+	time.Sleep(120 * time.Millisecond)
+	failProbe.Store(false)
+	waitUntil(t, 2*time.Second, func() bool {
+		return mgr.State("u") == circuit.StateClosed
+	})
+	mgr.ObserveProxyResult("u", true, 0)
+	mgr.ObserveProxyResult("u", true, 0)
+	if mgr.State("u") != circuit.StateOpen {
+		t.Fatal("expected open again after fresh failure window")
+	}
+}
+
+func TestReq39_TransportErrorCountsFailureRegardlessOfStatus(t *testing.T) {
+	cfg := testCircuitCfg()
+	cfg.RollingWindowRequests = 2
+	cfg.ErrorRateOpen = 0.5
+	m := circuit.NewManager(cfg)
+	m.ObserveProxyResult("u", true, 200)
+	m.ObserveProxyResult("u", true, 200)
+	if m.State("u") != circuit.StateOpen {
+		t.Fatal("transport error should count failure")
+	}
+}
+
+func TestReq40_Status500CountsFailure(t *testing.T) {
+	cfg := testCircuitCfg()
+	cfg.RollingWindowRequests = 2
+	cfg.ErrorRateOpen = 0.5
+	m := circuit.NewManager(cfg)
+	m.ObserveProxyResult("u", false, 500)
+	m.ObserveProxyResult("u", false, 500)
+	if m.State("u") != circuit.StateOpen {
+		t.Fatal("500 should open")
+	}
+}
+
+func TestReq41_Status200To499Success(t *testing.T) {
+	cfg := testCircuitCfg()
+	cfg.RollingWindowRequests = 3
+	cfg.ErrorRateOpen = 0.99
+	for _, code := range []int{200, 404, 499} {
+		mgr := circuit.NewManager(cfg)
+		mgr.ObserveProxyResult("u", false, code)
+		mgr.ObserveProxyResult("u", false, code)
+		mgr.ObserveProxyResult("u", false, code)
+		if mgr.State("u") != circuit.StateClosed {
+			t.Fatalf("code %d should not open alone", code)
+		}
+	}
+}
+
+func TestReq77_RecoveryProbeSuccessClosesBreaker(t *testing.T) {
+	var hits atomic.Int32
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/probe" {
+			http.NotFound(w, r)
+			return
+		}
+		hits.Add(1)
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer srv.Close()
+
+	u, _ := url.Parse(srv.URL)
+	cfg := testCircuitCfg()
+	cfg.RollingWindowRequests = 2
+	cfg.ErrorRateOpen = 0.5
+	m := circuit.NewManager(cfg)
+	m.ObserveProxyResult("u", true, 0)
+	m.ObserveProxyResult("u", true, 0)
+	if m.State("u") != circuit.StateOpen {
+		t.Fatal("setup: need open breaker")
+	}
+
+	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+	defer cancel()
+	client := &http.Client{Timeout: 2 * time.Second}
+	go m.RunRecoveryLoops(ctx, client, map[string]*url.URL{"u": u})
+
+	waitUntil(t, 2*time.Second, func() bool {
+		return m.State("u") == circuit.StateClosed
+	})
+	if hits.Load() < 1 {
+		t.Fatal("expected at least one probe hit")
+	}
+}
+
+func TestReq78_ProbeFailureIncreasesBackoffCapped(t *testing.T) {
+	var mu sync.Mutex
+	var hits []time.Time
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/probe" {
+			http.NotFound(w, r)
+			return
+		}
+		mu.Lock()
+		hits = append(hits, time.Now())
+		mu.Unlock()
+		w.WriteHeader(http.StatusInternalServerError)
+	}))
+	defer srv.Close()
+	u, _ := url.Parse(srv.URL)
+
+	cfg := testCircuitCfg()
+	cfg.RollingWindowRequests = 2
+	cfg.ErrorRateOpen = 0.5
+	cfg.ProbeInitialBackoffMS = 40
+	cfg.ProbeMaxBackoffMS = 120
+	m := circuit.NewManager(cfg)
+	m.ObserveProxyResult("u", true, 0)
+	m.ObserveProxyResult("u", true, 0)
+
+	ctx, cancel := context.WithTimeout(context.Background(), 900*time.Millisecond)
+	defer cancel()
+	client := &http.Client{Timeout: 2 * time.Second}
+	go m.RunRecoveryLoops(ctx, client, map[string]*url.URL{"u": u})
+
+	waitUntil(t, 800*time.Millisecond, func() bool {
+		mu.Lock()
+		n := len(hits)
+		mu.Unlock()
+		return n >= 4
+	})
+	mu.Lock()
+	defer mu.Unlock()
+	if len(hits) < 4 {
+		t.Fatalf("expected at least 4 probes, got %d", len(hits))
+	}
+	gap01 := hits[1].Sub(hits[0])
+	gap12 := hits[2].Sub(hits[1])
+	gap23 := hits[3].Sub(hits[2])
+	if gap12 < gap01 {
+		t.Fatalf("expected backoff to increase: gap01=%v gap12=%v", gap01, gap12)
+	}
+	maxGap := time.Duration(cfg.ProbeMaxBackoffMS) * time.Millisecond
+	if gap23 > maxGap+40*time.Millisecond {
+		t.Fatalf("gap23 %v exceeds cap %v too much", gap23, maxGap)
+	}
+}
+
+func TestReq79_SuccessfulProbeResetsBackoff(t *testing.T) {
+	var fail atomic.Bool
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if fail.Load() {
+			w.WriteHeader(http.StatusOK)
+			return
+		}
+		fail.Store(true)
+		w.WriteHeader(http.StatusInternalServerError)
+	}))
+	defer srv.Close()
+	u, _ := url.Parse(srv.URL)
+
+	cfg := testCircuitCfg()
+	cfg.RollingWindowRequests = 2
+	cfg.ErrorRateOpen = 0.5
+	cfg.ProbeInitialBackoffMS = 25
+	cfg.ProbeMaxBackoffMS = 200
+	m := circuit.NewManager(cfg)
+	m.ObserveProxyResult("u", true, 0)
+	m.ObserveProxyResult("u", true, 0)
+
+	ctx, cancel := context.WithTimeout(context.Background(), 4*time.Second)
+	defer cancel()
+	client := &http.Client{Timeout: 2 * time.Second}
+	go m.RunRecoveryLoops(ctx, client, map[string]*url.URL{"u": u})
+
+	waitUntil(t, 3*time.Second, func() bool {
+		return m.State("u") == circuit.StateClosed
+	})
+}
+
+
+================================================================================
+FILE: config_load_test.go
+PATH: /Users/ivansardonmedina/Code/Outlier/RC7/tests/config_load_test.go
+================================================================================
+package tests
+
+import (
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+// Requirements 3–24: config.Load (functional: real Load on temp JSON files).
+
+func TestReq03_LoadValidJSONReturnsNonNilConfigAndNilError(t *testing.T) {
+	jsonBody := validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", "http://127.0.0.1:9")
+	cfg, err := loadConfigFromJSON(t, jsonBody)
+	if err != nil {
+		t.Fatalf("Load: %v", err)
+	}
+	if cfg == nil {
+		t.Fatal("expected non-nil *RootConfig")
+	}
+}
+
+func TestReq04_LoadNonexistentFileReturnsErrorWithMessage(t *testing.T) {
+	p := filepath.Join(t.TempDir(), "missing.json")
+	cfg, err := loadConfigFromPath(t, p)
+	if err == nil {
+		t.Fatal("expected error")
+	}
+	if cfg != nil {
+		t.Fatal("expected nil config")
+	}
+	if strings.TrimSpace(err.Error()) == "" {
+		t.Fatal("expected non-empty error message")
+	}
+}
+
+func TestReq05_LoadRejectsEmptyUpstreams(t *testing.T) {
+	j := `{
+  "proxy_listen": "127.0.0.1:0",
+  "admin_listen": "127.0.0.1:0",
+  "upstreams": [],
+  "latency_window_max_samples": 10,
+  "health_check": {"interval_ms": 100, "timeout_ms": 1, "method": "GET", "path": "/h", "expect_status_min": 200, "expect_status_max": 299},
+  "circuit_breaker": {"rolling_window_requests": 2, "error_rate_open": 0.5, "probe_initial_backoff_ms": 1, "probe_max_backoff_ms": 1, "probe_timeout_ms": 1, "probe_method": "GET", "probe_path": "/p"},
+  "drain_grace_ms": 0
+}`
+	_, err := loadConfigFromJSON(t, j)
+	if err == nil {
+		t.Fatal("expected error for empty upstreams")
+	}
+}
+
+func TestReq06_LoadRejectsEmptyUpstreamID(t *testing.T) {
+	j := strings.Replace(validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", "http://127.0.0.1:9"),
+		`"u1"`, `""`, 1)
+	_, err := loadConfigFromJSON(t, j)
+	if err == nil {
+		t.Fatal("expected error for empty id")
+	}
+}
+
+func TestReq07_LoadRejectsDuplicateUpstreamIDs(t *testing.T) {
+	j := `{
+  "proxy_listen": "127.0.0.1:0",
+  "admin_listen": "127.0.0.1:0",
+  "upstreams": [
+    {"id": "same", "target_base_url": "http://127.0.0.1:1"},
+    {"id": "same", "target_base_url": "http://127.0.0.1:2"}
+  ],
+  "latency_window_max_samples": 10,
+  "health_check": {"interval_ms": 100, "timeout_ms": 1, "method": "GET", "path": "/h", "expect_status_min": 200, "expect_status_max": 299},
+  "circuit_breaker": {"rolling_window_requests": 2, "error_rate_open": 0.5, "probe_initial_backoff_ms": 1, "probe_max_backoff_ms": 1, "probe_timeout_ms": 1, "probe_method": "GET", "probe_path": "/p"},
+  "drain_grace_ms": 0
+}`
+	_, err := loadConfigFromJSON(t, j)
+	if err == nil {
+		t.Fatal("expected error for duplicate ids")
+	}
+}
+
+func TestReq08_LoadRejectsTargetBaseURLWithPathQueryFragment(t *testing.T) {
+	for _, u := range []string{
+		"http://127.0.0.1:1/foo",
+		"http://127.0.0.1:1?q=1",
+		"http://127.0.0.1:1#x",
+	} {
+		j := validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", u)
+		_, err := loadConfigFromJSON(t, j)
+		if err == nil {
+			t.Fatalf("expected error for url %q", u)
+		}
+	}
+}
+
+func TestReq09_LoadRejectsTargetBaseURLWithoutHTTPSScheme(t *testing.T) {
+	for _, u := range []string{"ftp://127.0.0.1:1", "127.0.0.1:1", "/relative"} {
+		j := validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", u)
+		_, err := loadConfigFromJSON(t, j)
+		if err == nil {
+			t.Fatalf("expected error for url %q", u)
+		}
+	}
+}
+
+func TestReq10_LoadRejectsLatencyWindowMaxSamplesLessThanOne(t *testing.T) {
+	j := strings.Replace(validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", "http://127.0.0.1:9"),
+		`"latency_window_max_samples": 100`, `"latency_window_max_samples": 0`, 1)
+	_, err := loadConfigFromJSON(t, j)
+	if err == nil {
+		t.Fatal("expected error")
+	}
+}
+
+func TestReq11_LoadRejectsHealthIntervalLessThan100(t *testing.T) {
+	j := strings.Replace(validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", "http://127.0.0.1:9"),
+		`"interval_ms": 100`, `"interval_ms": 99`, 1)
+	_, err := loadConfigFromJSON(t, j)
+	if err == nil {
+		t.Fatal("expected error")
+	}
+}
+
+func TestReq12_LoadRejectsHealthTimeoutLessThanOne(t *testing.T) {
+	j := strings.Replace(validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", "http://127.0.0.1:9"),
+		`"timeout_ms": 2000`, `"timeout_ms": 0`, 1)
+	_, err := loadConfigFromJSON(t, j)
+	if err == nil {
+		t.Fatal("expected error")
+	}
+}
+
+func TestReq13_LoadRejectsHealthMethodNotGETOrHEAD(t *testing.T) {
+	j := strings.Replace(validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", "http://127.0.0.1:9"),
+		`"method": "GET"`, `"method": "POST"`, 1)
+	_, err := loadConfigFromJSON(t, j)
+	if err == nil {
+		t.Fatal("expected error")
+	}
+}
+
+func TestReq14_LoadRejectsHealthPathNotStartingWithSlash(t *testing.T) {
+	j := strings.Replace(validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", "http://127.0.0.1:9"),
+		`"path": "/healthz"`, `"path": "healthz"`, 1)
+	_, err := loadConfigFromJSON(t, j)
+	if err == nil {
+		t.Fatal("expected error")
+	}
+}
+
+func TestReq15_LoadRejectsExpectStatusMaxLessThanMin(t *testing.T) {
+	j := strings.Replace(validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", "http://127.0.0.1:9"),
+		`"expect_status_max": 299`, `"expect_status_max": 199`, 1)
+	_, err := loadConfigFromJSON(t, j)
+	if err == nil {
+		t.Fatal("expected error")
+	}
+}
+
+func TestReq16_LoadRejectsExpectStatusOutOfRange(t *testing.T) {
+	j1 := strings.Replace(validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", "http://127.0.0.1:9"),
+		`"expect_status_min": 200`, `"expect_status_min": 99`, 1)
+	if _, err := loadConfigFromJSON(t, j1); err == nil {
+		t.Fatal("expected error for min 99")
+	}
+	j2 := strings.Replace(validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", "http://127.0.0.1:9"),
+		`"expect_status_max": 299`, `"expect_status_max": 600`, 1)
+	if _, err := loadConfigFromJSON(t, j2); err == nil {
+		t.Fatal("expected error for max 600")
+	}
+}
+
+func TestReq17_LoadRejectsRollingWindowLessThan2(t *testing.T) {
+	j := strings.Replace(validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", "http://127.0.0.1:9"),
+		`"rolling_window_requests": 4`, `"rolling_window_requests": 1`, 1)
+	_, err := loadConfigFromJSON(t, j)
+	if err == nil {
+		t.Fatal("expected error")
+	}
+}
+
+func TestReq18_LoadRejectsErrorRateOpenNotInZeroOne(t *testing.T) {
+	j := strings.Replace(validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", "http://127.0.0.1:9"),
+		`"error_rate_open": 0.75`, `"error_rate_open": 0`, 1)
+	if _, err := loadConfigFromJSON(t, j); err == nil {
+		t.Fatal("expected error for 0")
+	}
+	j2 := strings.Replace(validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", "http://127.0.0.1:9"),
+		`"error_rate_open": 0.75`, `"error_rate_open": 1`, 1)
+	if _, err := loadConfigFromJSON(t, j2); err == nil {
+		t.Fatal("expected error for 1")
+	}
+}
+
+func TestReq19_LoadRejectsProbeInitialBackoffLessThanOne(t *testing.T) {
+	j := strings.Replace(validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", "http://127.0.0.1:9"),
+		`"probe_initial_backoff_ms": 50`, `"probe_initial_backoff_ms": 0`, 1)
+	_, err := loadConfigFromJSON(t, j)
+	if err == nil {
+		t.Fatal("expected error")
+	}
+}
+
+func TestReq20_LoadRejectsProbeMaxBackoffLessThanInitial(t *testing.T) {
+	j := strings.Replace(validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", "http://127.0.0.1:9"),
+		`"probe_max_backoff_ms": 200`, `"probe_max_backoff_ms": 10`, 1)
+	_, err := loadConfigFromJSON(t, j)
+	if err == nil {
+		t.Fatal("expected error")
+	}
+}
+
+func TestReq21_LoadRejectsProbeTimeoutLessThanOne(t *testing.T) {
+	j := strings.Replace(validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", "http://127.0.0.1:9"),
+		`"probe_timeout_ms": 1000`, `"probe_timeout_ms": 0`, 1)
+	_, err := loadConfigFromJSON(t, j)
+	if err == nil {
+		t.Fatal("expected error")
+	}
+}
+
+func TestReq22_LoadRejectsProbeMethodNotGET(t *testing.T) {
+	j := strings.Replace(validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", "http://127.0.0.1:9"),
+		`"probe_method": "GET"`, `"probe_method": "HEAD"`, 1)
+	_, err := loadConfigFromJSON(t, j)
+	if err == nil {
+		t.Fatal("expected error")
+	}
+}
+
+func TestReq23_LoadRejectsProbePathWithoutLeadingSlash(t *testing.T) {
+	j := strings.Replace(validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", "http://127.0.0.1:9"),
+		`"probe_path": "/circuit-probe"`, `"probe_path": "circuit-probe"`, 1)
+	_, err := loadConfigFromJSON(t, j)
+	if err == nil {
+		t.Fatal("expected error")
+	}
+}
+
+func TestReq24_LoadRejectsDrainGraceNegative(t *testing.T) {
+	j := strings.Replace(validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", "http://127.0.0.1:9"),
+		`"drain_grace_ms": 30000`, `"drain_grace_ms": -1`, 1)
+	_, err := loadConfigFromJSON(t, j)
+	if err == nil {
+		t.Fatal("expected error")
+	}
+}
+
+
+================================================================================
+FILE: gomod_build_executable_test.go
+PATH: /Users/ivansardonmedina/Code/Outlier/RC7/tests/gomod_build_executable_test.go
+================================================================================
+package tests
+
+import (
+	"bytes"
+	"errors"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+// Requirements 1–2, 67–68 (repository root is parent of this module).
+
+func TestReq01_GoModDeclaresModuleAdaptivelbAndGo122(t *testing.T) {
+	data, err := os.ReadFile(filepath.Join("..", "go.mod"))
+	if err != nil {
+		t.Fatalf("read go.mod: %v", err)
+	}
+	s := string(data)
+	if !strings.Contains(s, "module adaptivelb") {
+		t.Fatal("go.mod must declare module adaptivelb")
+	}
+	if !strings.Contains(s, "go 1.22") {
+		t.Fatal("go.mod must set go 1.22")
+	}
+}
+
+func TestReq02_GoBuildAllPackagesInModuleSucceeds(t *testing.T) {
+	cmd := exec.Command("go", "build", "./...")
+	cmd.Dir = filepath.Join("..")
+	var stderr bytes.Buffer
+	cmd.Stderr = &stderr
+	cmd.Stdout = &stderr
+	if err := cmd.Run(); err != nil {
+		t.Fatalf("go build ./... failed: %v\n%s", err, stderr.String())
+	}
+}
+
+func TestReq02b_ParentGoModHasNoVersionedThirdPartyRequires(t *testing.T) {
+	data, err := os.ReadFile(filepath.Join("..", "go.mod"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := string(data)
+	if strings.Contains(s, "github.com/") || strings.Contains(s, "golang.org/x/") {
+		t.Fatalf("go.mod must not add third-party module paths (stdlib-only service)")
+	}
+}
+
+func TestReq67_BinaryAcceptsConfigFlagAndRuns(t *testing.T) {
+	bin := filepath.Join(t.TempDir(), "adaptivelb")
+	cmd := exec.Command("go", "build", "-o", bin, "./cmd/adaptivelb")
+	cmd.Dir = filepath.Join("..")
+	out, err := cmd.CombinedOutput()
+	if err != nil {
+		t.Fatalf("build cmd: %v\n%s", err, out)
+	}
+	run := exec.Command(bin, "-config=/this/path/does/not/exist.json")
+	var errBuf bytes.Buffer
+	run.Stderr = &errBuf
+	run.Stdout = nil
+	err = run.Run()
+	if err == nil {
+		t.Fatal("expected non-zero exit for missing config file")
+	}
+	if strings.TrimSpace(errBuf.String()) == "" {
+		t.Fatal("expected non-empty stderr on failed startup")
+	}
+}
+
+func TestReq68_ProcessExitsCodeOneOnInvalidConfigPath(t *testing.T) {
+	bin := filepath.Join(t.TempDir(), "adaptivelb")
+	cmd := exec.Command("go", "build", "-o", bin, "./cmd/adaptivelb")
+	cmd.Dir = filepath.Join("..")
+	if out, err := cmd.CombinedOutput(); err != nil {
+		t.Fatalf("build: %v\n%s", err, out)
+	}
+	run := exec.Command(bin, "-config="+filepath.Join(t.TempDir(), "missing.json"))
+	var stderr bytes.Buffer
+	run.Stderr = &stderr
+	err := run.Run()
+	if err == nil {
+		t.Fatal("expected exit error")
+	}
+	var exitErr *exec.ExitError
+	if !errors.As(err, &exitErr) {
+		t.Fatalf("expected exit status error, got %v", err)
+	}
+	if exitErr.ExitCode() != 1 {
+		t.Fatalf("expected exit code 1, got %d", exitErr.ExitCode())
+	}
+	if strings.TrimSpace(stderr.String()) == "" {
+		t.Fatal("expected non-empty stderr")
+	}
+}
+
+
+================================================================================
+FILE: health_checker_test.go
+PATH: /Users/ivansardonmedina/Code/Outlier/RC7/tests/health_checker_test.go
+================================================================================
+package tests
+
+import (
+	"context"
+	"net/http"
+	"net/http/httptest"
+	"testing"
+	"time"
+
+	"adaptivelb/internal/config"
+	"adaptivelb/internal/health"
+)
+
+func testHealthCfg() config.HealthCheckConfig {
+	return config.HealthCheckConfig{
+		IntervalMS:        100,
+		TimeoutMS:         2000,
+		Method:            "GET",
+		Path:              "/healthz",
+		ExpectStatusMin:   200,
+		ExpectStatusMax:   299,
+	}
+}
+
+// Requirements 42–43, 74–76.
+
+func TestReq42_NewCheckerNonNil(t *testing.T) {
+	c := health.NewChecker(testHealthCfg())
+	if c == nil {
+		t.Fatal("nil checker")
+	}
+}
+
+func TestReq43_IsHealthyFalseBeforeRunCompletesFirstCheck(t *testing.T) {
+	c := health.NewChecker(testHealthCfg())
+	if c.IsHealthy("any-id") {
+		t.Fatal("expected unhealthy before first successful check")
+	}
+}
+
+func TestReq74_HealthMarksUnhealthyOnBadNetworkOrTimeout(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		time.Sleep(5 * time.Second)
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer srv.Close()
+
+	cfg := testHealthCfg()
+	cfg.IntervalMS = 50
+	cfg.TimeoutMS = 30
+	chk := health.NewChecker(cfg)
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	go chk.Run(ctx, &http.Client{Timeout: time.Duration(cfg.TimeoutMS) * time.Millisecond}, []config.UpstreamConfig{
+		{ID: "u1", TargetBaseURL: srv.URL},
+	})
+
+	time.Sleep(400 * time.Millisecond)
+	if chk.IsHealthy("u1") {
+		t.Fatal("expected unhealthy: health checks should time out against slow handler")
+	}
+}
+
+func TestReq75_HealthUnhealthyWhenStatusOutsideRange(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusInternalServerError)
+	}))
+	defer srv.Close()
+
+	cfg := testHealthCfg()
+	cfg.IntervalMS = 50
+	cfg.TimeoutMS = 2000
+	chk := health.NewChecker(cfg)
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	go chk.Run(ctx, &http.Client{Timeout: time.Duration(cfg.TimeoutMS) * time.Millisecond}, []config.UpstreamConfig{
+		{ID: "u1", TargetBaseURL: srv.URL},
+	})
+
+	waitUntil(t, 3*time.Second, func() bool {
+		return !chk.IsHealthy("u1")
+	})
+}
+
+func TestReq76_HealthHealthyWhenStatusInsideRange(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusNoContent)
+	}))
+	defer srv.Close()
+
+	cfg := testHealthCfg()
+	cfg.IntervalMS = 50
+	cfg.TimeoutMS = 2000
+	chk := health.NewChecker(cfg)
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	go chk.Run(ctx, &http.Client{Timeout: time.Duration(cfg.TimeoutMS) * time.Millisecond}, []config.UpstreamConfig{
+		{ID: "u1", TargetBaseURL: srv.URL},
+	})
+
+	waitUntil(t, 3*time.Second, func() bool {
+		return chk.IsHealthy("u1")
+	})
+}
+
+
+================================================================================
+FILE: helpers_test.go
+PATH: /Users/ivansardonmedina/Code/Outlier/RC7/tests/helpers_test.go
+================================================================================
+package tests
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"io"
+	"net/http"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+
+	"adaptivelb/internal/config"
+)
+
+func writeConfigFile(t *testing.T, dir, name, jsonBody string) string {
+	t.Helper()
+	p := filepath.Join(dir, name)
+	if err := os.WriteFile(p, []byte(jsonBody), 0o644); err != nil {
+		t.Fatalf("write config: %v", err)
+	}
+	return p
+}
+
+func loadConfigFromPath(t *testing.T, path string) (*config.RootConfig, error) {
+	t.Helper()
+	return config.Load(path)
+}
+
+func loadConfigFromJSON(t *testing.T, jsonBody string) (*config.RootConfig, error) {
+	t.Helper()
+	dir := t.TempDir()
+	p := writeConfigFile(t, dir, "cfg.json", jsonBody)
+	return config.Load(p)
+}
+
+func twoUpstreamConfigJSON(proxyListen, adminListen, id1, url1, id2, url2 string) string {
+	return `{
+  "proxy_listen": ` + jsonString(proxyListen) + `,
+  "admin_listen": ` + jsonString(adminListen) + `,
+  "upstreams": [
+    {"id": ` + jsonString(id1) + `, "target_base_url": ` + jsonString(url1) + `},
+    {"id": ` + jsonString(id2) + `, "target_base_url": ` + jsonString(url2) + `}
+  ],
+  "latency_window_max_samples": 100,
+  "health_check": {
+    "interval_ms": 100,
+    "timeout_ms": 2000,
+    "method": "GET",
+    "path": "/healthz",
+    "expect_status_min": 200,
+    "expect_status_max": 299
+  },
+  "circuit_breaker": {
+    "rolling_window_requests": 8,
+    "error_rate_open": 0.9,
+    "probe_initial_backoff_ms": 50,
+    "probe_max_backoff_ms": 200,
+    "probe_timeout_ms": 1000,
+    "probe_method": "GET",
+    "probe_path": "/circuit-probe"
+  },
+  "drain_grace_ms": 30000
+}`
+}
+
+func validBaseConfigJSON(proxyListen, adminListen, upstreamID, targetBaseURL string) string {
+	var b strings.Builder
+	b.WriteString(`{
+  "proxy_listen": `)
+	b.WriteString(jsonString(proxyListen))
+	b.WriteString(`,
+  "admin_listen": `)
+	b.WriteString(jsonString(adminListen))
+	b.WriteString(`,
+  "upstreams": [{"id": `)
+	b.WriteString(jsonString(upstreamID))
+	b.WriteString(`, "target_base_url": `)
+	b.WriteString(jsonString(targetBaseURL))
+	b.WriteString(`}],
+  "latency_window_max_samples": 100,
+  "health_check": {
+    "interval_ms": 100,
+    "timeout_ms": 2000,
+    "method": "GET",
+    "path": "/healthz",
+    "expect_status_min": 200,
+    "expect_status_max": 299
+  },
+  "circuit_breaker": {
+    "rolling_window_requests": 4,
+    "error_rate_open": 0.75,
+    "probe_initial_backoff_ms": 50,
+    "probe_max_backoff_ms": 200,
+    "probe_timeout_ms": 1000,
+    "probe_method": "GET",
+    "probe_path": "/circuit-probe"
+  },
+  "drain_grace_ms": 30000
+}`)
+	return b.String()
+}
+
+func jsonString(s string) string {
+	b, err := json.Marshal(s)
+	if err != nil {
+		panic(err)
+	}
+	return string(b)
+}
+
+func httpGet(t *testing.T, ctx context.Context, url string) (int, http.Header, []byte) {
+	t.Helper()
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+	if err != nil {
+		t.Fatalf("new request: %v", err)
+	}
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatalf("do: %v", err)
+	}
+	defer resp.Body.Close()
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		t.Fatalf("read body: %v", err)
+	}
+	return resp.StatusCode, resp.Header, body
+}
+
+func httpPost(t *testing.T, ctx context.Context, url string, body io.Reader) (int, http.Header, []byte) {
+	t.Helper()
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, url, body)
+	if err != nil {
+		t.Fatalf("new request: %v", err)
+	}
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatalf("do: %v", err)
+	}
+	defer resp.Body.Close()
+	b, err := io.ReadAll(resp.Body)
+	if err != nil {
+		t.Fatalf("read body: %v", err)
+	}
+	return resp.StatusCode, resp.Header, b
+}
+
+func httpPostWithHeader(t *testing.T, ctx context.Context, url string, hdr http.Header, body []byte) (int, http.Header, []byte) {
+	t.Helper()
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, url, bytes.NewReader(body))
+	if err != nil {
+		t.Fatalf("new request: %v", err)
+	}
+	for k, vs := range hdr {
+		for _, v := range vs {
+			req.Header.Add(k, v)
+		}
+	}
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatalf("do: %v", err)
+	}
+	defer resp.Body.Close()
+	rb, err := io.ReadAll(resp.Body)
+	if err != nil {
+		t.Fatalf("read body: %v", err)
+	}
+	return resp.StatusCode, resp.Header, rb
+}
+
+func waitUntil(t *testing.T, deadline time.Duration, fn func() bool) {
+	t.Helper()
+	until := time.Now().Add(deadline)
+	for time.Now().Before(until) {
+		if fn() {
+			return
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+	t.Fatalf("condition not met within %v", deadline)
+}
+
+
+================================================================================
+FILE: server_integration_test.go
+PATH: /Users/ivansardonmedina/Code/Outlier/RC7/tests/server_integration_test.go
+================================================================================
+package tests
+
+import (
+	"context"
+	"encoding/json"
+	"io"
+	"net/http"
+	"net/http/httptest"
+	"reflect"
+	"strings"
+	"sync/atomic"
+	"testing"
+	"time"
+
+	"adaptivelb/internal/metrics"
+	"adaptivelb/internal/server"
+)
+
+func runBalancer(t *testing.T, jsonBody string) (*server.Server, context.CancelFunc) {
+	t.Helper()
+	cfg, err := loadConfigFromJSON(t, jsonBody)
+	if err != nil {
+		t.Fatalf("config: %v", err)
+	}
+	srv, err := server.New(cfg)
+	if err != nil {
+		t.Fatalf("server.New: %v", err)
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	go func() { _ = srv.Start(ctx) }()
+	waitUntil(t, 8*time.Second, func() bool {
+		return srv.ProxyAddr() != "" && srv.AdminAddr() != ""
+	})
+	t.Cleanup(func() {
+		cancel()
+		time.Sleep(50 * time.Millisecond)
+	})
+	return srv, cancel
+}
+
+func adminBase(srv *server.Server) string {
+	return "http://" + srv.AdminAddr()
+}
+
+func proxyBase(srv *server.Server) string {
+	return "http://" + srv.ProxyAddr()
+}
+
+// metricsWire matches JSON keys from prompt7; used where we avoid coupling to Go struct member names beyond tags.
+type metricsWire struct {
+	Upstreams []struct {
+		UpstreamID     string `json:"upstream_id"`
+		CompletedTotal int64  `json:"completed_total"`
+		LatencyMSP99   int    `json:"latency_ms_p99"`
+		InFlight       int    `json:"in_flight"`
+		Draining       bool   `json:"draining"`
+	} `json:"upstreams"`
+}
+
+func fetchMetricsWire(t *testing.T, srv *server.Server) metricsWire {
+	t.Helper()
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	code, _, body := httpGet(t, ctx, adminBase(srv)+"/admin/v1/metrics")
+	if code != http.StatusOK {
+		t.Fatalf("metrics status %d", code)
+	}
+	var w metricsWire
+	if err := json.Unmarshal(body, &w); err != nil {
+		t.Fatalf("unmarshal: %v", err)
+	}
+	return w
+}
+
+func fetchMetricsJSON(t *testing.T, srv *server.Server) metrics.Snapshot {
+	t.Helper()
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	code, hdr, body := httpGet(t, ctx, adminBase(srv)+"/admin/v1/metrics")
+	if code != http.StatusOK {
+		t.Fatalf("metrics status %d body %s", code, string(body))
+	}
+	ct := hdr.Get("Content-Type")
+	if !strings.Contains(ct, "application/json") || !strings.Contains(ct, "charset=utf-8") {
+		t.Fatalf("Content-Type: got %q", ct)
+	}
+	var snap metrics.Snapshot
+	if err := json.Unmarshal(body, &snap); err != nil {
+		t.Fatalf("unmarshal metrics: %v", err)
+	}
+	return snap
+}
+
+func waitUpstreamHealthy(t *testing.T, srv *server.Server, upstreamID string) {
+	t.Helper()
+	waitUntil(t, 15*time.Second, func() bool {
+		snap := fetchMetricsJSON(t, srv)
+		for _, u := range snap.Upstreams {
+			if u.UpstreamID == upstreamID {
+				return u.Healthy
+			}
+		}
+		return false
+	})
+}
+
+// Requirements 44–46, 47–55, 56, 57–61, 62–66, 69–73, 71, 80.
+
+func TestReq44_ServerNewWithValidConfigReturnsServer(t *testing.T) {
+	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer up.Close()
+	j := validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", up.URL)
+	cfg, err := loadConfigFromJSON(t, j)
+	if err != nil {
+		t.Fatal(err)
+	}
+	srv, err := server.New(cfg)
+	if err != nil {
+		t.Fatalf("New: %v", err)
+	}
+	if srv == nil {
+		t.Fatal("nil server")
+	}
+}
+
+func TestReq45_ServerNewNilConfigReturnsError(t *testing.T) {
+	_, err := server.New(nil)
+	if err == nil {
+		t.Fatal("expected error")
+	}
+}
+
+func TestReq69_ProxyAddrEmptyBeforeStartNonEmptyAfter(t *testing.T) {
+	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer up.Close()
+	j := validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", up.URL)
+	cfg, err := loadConfigFromJSON(t, j)
+	if err != nil {
+		t.Fatal(err)
+	}
+	srv, err := server.New(cfg)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if srv.ProxyAddr() != "" {
+		t.Fatal("expected empty ProxyAddr before Start")
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	go func() { _ = srv.Start(ctx) }()
+	waitUntil(t, 8*time.Second, func() bool {
+		return srv.ProxyAddr() != ""
+	})
+	if srv.ProxyAddr() == "" {
+		t.Fatal("expected non-empty ProxyAddr after Start")
+	}
+}
+
+func TestReq70_AdminAddrEmptyBeforeStartNonEmptyAfter(t *testing.T) {
+	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer up.Close()
+	j := validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", up.URL)
+	cfg, err := loadConfigFromJSON(t, j)
+	if err != nil {
+		t.Fatal(err)
+	}
+	srv, err := server.New(cfg)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if srv.AdminAddr() != "" {
+		t.Fatal("expected empty AdminAddr before Start")
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	go func() { _ = srv.Start(ctx) }()
+	waitUntil(t, 8*time.Second, func() bool {
+		return srv.AdminAddr() != ""
+	})
+	if srv.AdminAddr() == "" {
+		t.Fatal("expected non-empty AdminAddr after Start")
+	}
+}
+
+func TestReq46_47_48_49_MetricsEndpointBasics(t *testing.T) {
+	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer up.Close()
+	j := validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", up.URL)
+	srv, _ := runBalancer(t, j)
+	snap := fetchMetricsJSON(t, srv)
+	if snap.SchemaVersion != 1 {
+		t.Fatalf("schema_version: %d", snap.SchemaVersion)
+	}
+	if snap.ProxyListen == "" || snap.AdminListen == "" {
+		t.Fatal("listen fields must be non-empty strings")
+	}
+	if snap.NowUnixMS <= 0 {
+		t.Fatal("now_unix_ms must be positive")
+	}
+}
+
+func TestReq50_MetricsUpstreamsSortedByUpstreamID(t *testing.T) {
+	a := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusOK) }))
+	b := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusOK) }))
+	defer a.Close()
+	defer b.Close()
+	j := twoUpstreamConfigJSON("127.0.0.1:0", "127.0.0.1:0", "zebra", a.URL, "alpha", b.URL)
+	srv, _ := runBalancer(t, j)
+	waitUntil(t, 15*time.Second, func() bool {
+		s := fetchMetricsJSON(t, srv)
+		return len(s.Upstreams) == 2 && s.Upstreams[0].Healthy && s.Upstreams[1].Healthy
+	})
+	snap := fetchMetricsJSON(t, srv)
+	if len(snap.Upstreams) != 2 {
+		t.Fatalf("want 2 upstreams, got %d", len(snap.Upstreams))
+	}
+	if snap.Upstreams[0].UpstreamID != "alpha" || snap.Upstreams[1].UpstreamID != "zebra" {
+		t.Fatalf("sort order: got %+v", snap.Upstreams)
+	}
+}
+
+func TestReq51_52_53_54_55_UpstreamMetricsFields(t *testing.T) {
+	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer up.Close()
+	j := validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", up.URL)
+	srv, _ := runBalancer(t, j)
+	waitUpstreamHealthy(t, srv, "u1")
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	code, _, raw := httpGet(t, ctx, adminBase(srv)+"/admin/v1/metrics")
+	if code != http.StatusOK {
+		t.Fatal(code)
+	}
+	var obj map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &obj); err != nil {
+		t.Fatal(err)
+	}
+	required := []string{
+		"schema_version", "proxy_listen", "admin_listen", "now_unix_ms", "upstreams",
+	}
+	for _, k := range required {
+		if _, ok := obj[k]; !ok {
+			t.Fatalf("missing top-level key %q", k)
+		}
+	}
+	var ups []map[string]json.RawMessage
+	if err := json.Unmarshal(obj["upstreams"], &ups); err != nil {
+		t.Fatal(err)
+	}
+	if len(ups) != 1 {
+		t.Fatalf("upstream count %d", len(ups))
+	}
+	u := ups[0]
+	for _, k := range []string{
+		"upstream_id", "healthy", "circuit_state", "in_flight", "completed_total",
+		"success_total", "failure_total", "draining", "drain_started_unix_ms",
+		"latency_ms_p99", "current_probe_backoff_ms",
+	} {
+		if _, ok := u[k]; !ok {
+			t.Fatalf("missing upstream key %q", k)
+		}
+	}
+	var cs string
+	_ = json.Unmarshal(u["circuit_state"], &cs)
+	if cs != "closed" && cs != "open" {
+		t.Fatalf("circuit_state %q", cs)
+	}
+	var completed, success, failure int64
+	_ = json.Unmarshal(u["completed_total"], &completed)
+	_ = json.Unmarshal(u["success_total"], &success)
+	_ = json.Unmarshal(u["failure_total"], &failure)
+	if failure != completed-success {
+		t.Fatalf("failure_total != completed-success: %d %d %d", failure, completed, success)
+	}
+	var draining bool
+	var drainStarted int64
+	_ = json.Unmarshal(u["draining"], &draining)
+	_ = json.Unmarshal(u["drain_started_unix_ms"], &drainStarted)
+	if !draining && drainStarted != 0 {
+		t.Fatalf("drain_started_unix_ms must be 0 when not draining, got %d", drainStarted)
+	}
+	if cs == "closed" {
+		var backoff int
+		_ = json.Unmarshal(u["current_probe_backoff_ms"], &backoff)
+		if backoff != 0 {
+			t.Fatalf("backoff should be 0 when closed, got %d", backoff)
+		}
+	}
+}
+
+func TestReq56_ProxyNoEligibleReturns503(t *testing.T) {
+	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/healthz" {
+			http.NotFound(w, r)
+			return
+		}
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer up.Close()
+	j := validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", up.URL)
+	srv, _ := runBalancer(t, j)
+	waitUntil(t, 12*time.Second, func() bool {
+		s := fetchMetricsJSON(t, srv)
+		return len(s.Upstreams) == 1 && !s.Upstreams[0].Healthy
+	})
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	code, hdr, body := httpGet(t, ctx, proxyBase(srv)+"/x")
+	if code != http.StatusServiceUnavailable {
+		t.Fatalf("status %d body %s", code, string(body))
+	}
+	if string(body) != "no eligible upstream" {
+		t.Fatalf("body %q", string(body))
+	}
+	if ct := hdr.Get("Content-Type"); ct != "text/plain; charset=utf-8" {
+		t.Fatalf("Content-Type %q", ct)
+	}
+}
+
+func TestReq57_ProxyPreservesMethodPathQuery(t *testing.T) {
+	var sawPath, sawRaw string
+	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		sawPath = r.URL.Path
+		sawRaw = r.URL.RawQuery
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer up.Close()
+	j := validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", up.URL)
+	srv, _ := runBalancer(t, j)
+	waitUpstreamHealthy(t, srv, "u1")
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	code, _, _ := httpGet(t, ctx, proxyBase(srv)+"/foo/bar?x=1&y=two")
+	if code != http.StatusOK {
+		t.Fatalf("status %d", code)
+	}
+	if sawPath != "/foo/bar" {
+		t.Fatalf("path %q", sawPath)
+	}
+	if !strings.Contains(sawRaw, "x=1") || !strings.Contains(sawRaw, "y=two") {
+		t.Fatalf("query %q", sawRaw)
+	}
+}
+
+func TestReq58_ProxyForwardsPOSTBody(t *testing.T) {
+	var body []byte
+	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		body, _ = io.ReadAll(r.Body)
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer up.Close()
+	j := validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", up.URL)
+	srv, _ := runBalancer(t, j)
+	waitUpstreamHealthy(t, srv, "u1")
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	req, _ := http.NewRequestWithContext(ctx, http.MethodPost, proxyBase(srv)+"/post", strings.NewReader("payload-here"))
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("status %d", resp.StatusCode)
+	}
+	if string(body) != "payload-here" {
+		t.Fatalf("upstream body %q", string(body))
+	}
+}
+
+func TestReq59_ProxyDoesNotForwardConnectionHeader(t *testing.T) {
+	var connHdr string
+	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		connHdr = r.Header.Get("Connection")
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer up.Close()
+	j := validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", up.URL)
+	srv, _ := runBalancer(t, j)
+	waitUpstreamHealthy(t, srv, "u1")
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	req, _ := http.NewRequestWithContext(ctx, http.MethodGet, proxyBase(srv)+"/h", nil)
+	req.Header.Set("Connection", "xy-client-marker")
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	resp.Body.Close()
+	if connHdr == "xy-client-marker" {
+		t.Fatal("Connection header from client must not be forwarded")
+	}
+}
+
+func TestReq60_ProxySetsHostFromTargetBaseURL(t *testing.T) {
+	var host string
+	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		host = r.Host
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer up.Close()
+	j := validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", up.URL)
+	srv, _ := runBalancer(t, j)
+	waitUpstreamHealthy(t, srv, "u1")
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	httpGet(t, ctx, proxyBase(srv)+"/")
+	u := strings.TrimPrefix(up.URL, "http://")
+	u = strings.TrimPrefix(u, "https://")
+	if host != u {
+		t.Fatalf("Host: got %q want %q", host, u)
+	}
+}
+
+func TestReq61_ProxyReturnsUpstreamStatusCode(t *testing.T) {
+	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/healthz" {
+			w.WriteHeader(http.StatusOK)
+			return
+		}
+		w.WriteHeader(418)
+	}))
+	defer up.Close()
+	j := validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", up.URL)
+	srv, _ := runBalancer(t, j)
+	waitUpstreamHealthy(t, srv, "u1")
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	code, _, _ := httpGet(t, ctx, proxyBase(srv)+"/teapot")
+	if code != 418 {
+		t.Fatalf("got %d", code)
+	}
+}
+
+func TestReq62_DrainValidUpstreamReturns202EmptyBody(t *testing.T) {
+	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer up.Close()
+	j := validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", up.URL)
+	srv, _ := runBalancer(t, j)
+	waitUpstreamHealthy(t, srv, "u1")
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	code, _, body := httpPost(t, ctx, adminBase(srv)+"/admin/v1/upstreams/u1/drain", nil)
+	if code != http.StatusAccepted {
+		t.Fatalf("status %d body %q", code, string(body))
+	}
+	if len(body) != 0 {
+		t.Fatalf("expected empty body, got %q", string(body))
+	}
+}
+
+func TestReq63_DrainUnknownUpstream404(t *testing.T) {
+	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer up.Close()
+	j := validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", up.URL)
+	srv, _ := runBalancer(t, j)
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	code, hdr, body := httpPost(t, ctx, adminBase(srv)+"/admin/v1/upstreams/nope/drain", nil)
+	if code != http.StatusNotFound {
+		t.Fatalf("status %d", code)
+	}
+	if string(body) != "unknown upstream" {
+		t.Fatalf("body %q", string(body))
+	}
+	if ct := hdr.Get("Content-Type"); ct != "text/plain; charset=utf-8" {
+		t.Fatalf("Content-Type %q", ct)
+	}
+}
+
+func TestReq64_AfterDrainUpstreamNotSelected(t *testing.T) {
+	var bHits atomic.Int32
+	a := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+	}))
+	b := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		bHits.Add(1)
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer a.Close()
+	defer b.Close()
+	j := twoUpstreamConfigJSON("127.0.0.1:0", "127.0.0.1:0", "a", a.URL, "b", b.URL)
+	srv, _ := runBalancer(t, j)
+	waitUpstreamHealthy(t, srv, "a")
+	waitUpstreamHealthy(t, srv, "b")
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	httpPost(t, ctx, adminBase(srv)+"/admin/v1/upstreams/b/drain", nil)
+	waitUntil(t, 15*time.Second, func() bool {
+		s := fetchMetricsJSON(t, srv)
+		for _, u := range s.Upstreams {
+			if u.UpstreamID == "b" && u.Draining {
+				return true
+			}
+		}
+		return false
+	})
+	before := bHits.Load()
+	for i := 0; i < 25; i++ {
+		c2, cancel2 := context.WithTimeout(context.Background(), 2*time.Second)
+		httpGet(t, c2, proxyBase(srv)+"/r")
+		cancel2()
+	}
+	after := bHits.Load()
+	if after != before {
+		t.Fatalf("drained upstream b still received traffic: before=%d after=%d", before, after)
+	}
+}
+
+func TestReq65_AfterUpstreamRemovedDrainReturns404(t *testing.T) {
+	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer up.Close()
+	j := strings.Replace(validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", up.URL),
+		`"drain_grace_ms": 30000`, `"drain_grace_ms": 0`, 1)
+	srv, _ := runBalancer(t, j)
+	waitUpstreamHealthy(t, srv, "u1")
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	httpPost(t, ctx, adminBase(srv)+"/admin/v1/upstreams/u1/drain", nil)
+	waitUntil(t, 30*time.Second, func() bool {
+		ctx2, cancel2 := context.WithTimeout(context.Background(), 2*time.Second)
+		code, _, body := httpPost(t, ctx2, adminBase(srv)+"/admin/v1/upstreams/u1/drain", nil)
+		cancel2()
+		return code == http.StatusNotFound && string(body) == "unknown upstream"
+	})
+}
+
+func TestReq66_AdminUndefinedRoute404EmptyBody(t *testing.T) {
+	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer up.Close()
+	j := validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", up.URL)
+	srv, _ := runBalancer(t, j)
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	code, _, body := httpGet(t, ctx, adminBase(srv)+"/admin/v1/undefined-route-xyz")
+	if code != http.StatusNotFound {
+		t.Fatalf("status %d", code)
+	}
+	if len(body) != 0 {
+		t.Fatalf("expected empty body, got %q", string(body))
+	}
+}
+
+func TestReq71_MetricsSnapshotMatchesHTTPEndpoint(t *testing.T) {
+	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer up.Close()
+	j := validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", up.URL)
+	srv, _ := runBalancer(t, j)
+	waitUpstreamHealthy(t, srv, "u1")
+	viaMethod := srv.MetricsSnapshot()
+	viaHTTP := fetchMetricsJSON(t, srv)
+	viaMethod.NowUnixMS = 0
+	viaHTTP.NowUnixMS = 0
+	if !reflect.DeepEqual(viaMethod, viaHTTP) {
+		t.Fatalf("MetricsSnapshot differs from GET /admin/v1/metrics: %#v vs %#v", viaMethod, viaHTTP)
+	}
+}
+
+func TestReq72_HealthAndProbesDoNotPopulateBalancerLatencyWindow(t *testing.T) {
+	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer up.Close()
+	j := validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", up.URL)
+	srv, _ := runBalancer(t, j)
+	waitUpstreamHealthy(t, srv, "u1")
+	time.Sleep(2 * time.Second)
+	w := fetchMetricsWire(t, srv)
+	if len(w.Upstreams) != 1 {
+		t.Fatalf("upstream count %d", len(w.Upstreams))
+	}
+	u := w.Upstreams[0]
+	if u.CompletedTotal != 0 {
+		t.Fatalf("expected no completed proxy attempts, got %d", u.CompletedTotal)
+	}
+	if u.LatencyMSP99 != 0 {
+		t.Fatalf("expected latency p99 0 without proxy traffic, got %d", u.LatencyMSP99)
+	}
+}
+
+func TestReq73_OnlySuccessfulProxyLatenciesRecordedInRing(t *testing.T) {
+	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/healthz" {
+			w.WriteHeader(http.StatusOK)
+			return
+		}
+		w.WriteHeader(http.StatusInternalServerError)
+	}))
+	defer up.Close()
+	j := validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", up.URL)
+	srv, _ := runBalancer(t, j)
+	waitUpstreamHealthy(t, srv, "u1")
+	for i := 0; i < 15; i++ {
+		ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+		httpGet(t, ctx, proxyBase(srv)+"/fail")
+		cancel()
+	}
+	w := fetchMetricsWire(t, srv)
+	if len(w.Upstreams) != 1 {
+		t.Fatal("expected one upstream in metrics")
+	}
+	if w.Upstreams[0].LatencyMSP99 != 0 {
+		t.Fatalf("p99 should stay 0 when no 200–499 successes, got %d", w.Upstreams[0].LatencyMSP99)
+	}
+}
+
+func TestReq80_DrainGraceExpiresReturns502ToClient(t *testing.T) {
+	block := make(chan struct{})
+	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/slow" {
+			<-block
+			w.WriteHeader(http.StatusOK)
+			return
+		}
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer up.Close()
+	defer close(block)
+	j := strings.Replace(validBaseConfigJSON("127.0.0.1:0", "127.0.0.1:0", "u1", up.URL),
+		`"drain_grace_ms": 30000`, `"drain_grace_ms": 250`, 1)
+	srv, _ := runBalancer(t, j)
+	waitUpstreamHealthy(t, srv, "u1")
+
+	client := &http.Client{Timeout: 20 * time.Second}
+	errCh := make(chan error, 1)
+	statusCh := make(chan int, 1)
+	go func() {
+		req, err := http.NewRequest(http.MethodGet, proxyBase(srv)+"/slow", nil)
+		if err != nil {
+			errCh <- err
+			return
+		}
+		resp, err := client.Do(req)
+		if err != nil {
+			errCh <- err
+			return
+		}
+		defer resp.Body.Close()
+		statusCh <- resp.StatusCode
+	}()
+
+	waitUntil(t, 2*time.Second, func() bool {
+		w := fetchMetricsWire(t, srv)
+		return len(w.Upstreams) == 1 && w.Upstreams[0].InFlight > 0
+	})
+
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	httpPost(t, ctx, adminBase(srv)+"/admin/v1/upstreams/u1/drain", nil)
+
+	var status int
+	select {
+	case status = <-statusCh:
+	case err := <-errCh:
+		t.Fatalf("client error: %v", err)
+	case <-time.After(15 * time.Second):
+		t.Fatal("timed out waiting for client response")
+	}
+	if status != http.StatusBadGateway {
+		t.Fatalf("expected 502 after drain grace, got %d", status)
+	}
+}
+
+
